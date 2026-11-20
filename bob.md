@@ -9,7 +9,7 @@ deadline: null
 target: null
 effort_remaining: monitoring (weekly auto-check to review/push; annual JCR refresh each June/July; news/pubs as they happen)
 weekly_commitment: 1h
-last_updated: 2026-11-10
+last_updated: 2026-11-20
 repo: https://github.com/petertanksley/petertanksley.github.io
 blockers: null
 blocking_others: null
@@ -35,7 +35,7 @@ sync: github
 
 ## This Week
 - [x] 2026-11-10 CV pushes (layout pass, R01 unfunded, NSF Co-PI roles, then a heading keep-with-content fix; `logs/2026-11-10_cv-layout-funding.md`): live PDF checked 2026-11-10, no stranded headings
-- [ ] Nothing due; weekly check runs itself Mondays (latest manual 2026-11-10: 481 citations, nothing fired; five papers kept stale histograms (Scholar soft block), next run retries; pushed 11-10)
+- [ ] Nothing due; weekly check runs itself Mondays (latest manual 2026-11-20: 484 citations, h 13, i10 15, nothing fired; five papers still carry stale histograms (Scholar chart soft block; see `logs/2026-11-20_scholar-refresh.md`), next run retries; pushed 11-20)
 - [x] Project hex stickers on the Projects page link like their titles (2026-11-10)
 - [ ] Optional: one line on the Projects page saying why anatomogramdata exists
 
