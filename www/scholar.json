@@ -1,14 +1,14 @@
 {
   "meta": {
-    "fetched": "2026-11-10 11:09",
+    "fetched": "2026-11-20 09:28",
     "scholar_id": "YnIBrB8AAAAJ",
     "sources": {
       "scholar": "live"
     }
   },
   "scholar": {
-    "citations": 481,
-    "citations_5y": 465,
+    "citations": 484,
+    "citations_5y": 468,
     "h_index": 13,
     "h_index_5y": 13,
     "i10": 15,
@@ -44,7 +44,7 @@
       },
       {
         "year": 2026,
-        "cites": 174
+        "cites": 177
       }
     ]
   },
@@ -56,7 +56,7 @@
       "lineage": 0
     },
     "schwaba_2026_robust": {
-      "scholar": 43,
+      "scholar": 44,
       "scholar_by_year": {
         "2025": 9,
         "2026": 32
@@ -123,7 +123,7 @@
       "lineage": 0
     },
     "desteiguer_2025_stability": {
-      "scholar": 19,
+      "scholar": 20,
       "scholar_by_year": {
         "2024": 3,
         "2025": 6,
@@ -227,7 +227,7 @@
       "lineage": 0
     },
     "langevin_2022_life": {
-      "scholar": 36,
+      "scholar": 37,
       "scholar_by_year": {
         "2022": 1,
         "2023": 3,
