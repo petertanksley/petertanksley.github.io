@@ -9,7 +9,7 @@ deadline: null
 target: null
 effort_remaining: monitoring (weekly auto-check to review/push; annual JCR refresh each June/July; news/pubs as they happen)
 weekly_commitment: 1h
-last_updated: 2026-11-20
+last_updated: 2026-11-28
 repo: https://github.com/petertanksley/petertanksley.github.io
 blockers: null
 blocking_others: null
@@ -37,10 +37,13 @@ sync: github
 - [x] 2026-11-10 CV pushes (layout pass, R01 unfunded, NSF Co-PI roles, then a heading keep-with-content fix; `logs/2026-11-10_cv-layout-funding.md`): live PDF checked 2026-11-10, no stranded headings
 - [ ] Nothing due; weekly check runs itself Mondays (latest manual 2026-11-20: 484 citations, h 13, i10 15, nothing fired; five papers still carry stale histograms (Scholar chart soft block; see `logs/2026-11-20_scholar-refresh.md`), next run retries; pushed 11-20)
 - [x] Project hex stickers on the Projects page link like their titles (2026-11-10)
+- [x] 2026-11-28 added liu_2026_association (PNAS Nexus, in press, CV #29, 2/2 tie, sticker picked); `logs/2026-11-28_liu-pnas-nexus.md`
 - [ ] Optional: one line on the Projects page saying why anatomogramdata exists
 
 ## Upcoming Milestones
 
+- When PNAS Nexus publishes the Liu paper: set `doi:`, `status: published`, `citation:` in `articles.yml`; add PNAS Nexus to a JCR
+  export in `5_skilltree/data/jcr/` for pips (no JIF data yet); rerun `build_journals.R`, `build_tree.R`, `render_cv_pubs.R`.
 - TBD, on signature: NIOSH HELD FY2027 intramural pilots, BCOPS DNAm ($125k) and BCOPS biological age ($100k), informally
   approved 2026-10-09 via Desta for the full requested amounts; ~$50k direct to Peter over two years. Nothing signed
   yet, so no CV line or news item until it is. Once signed: one `news.yml` item + CV grants line + two `grant` events in
@@ -73,6 +76,8 @@ sync: github
 - News feed: `news.yml` → `news-listing.ejs` / `news-listing-home.ejs`; achievements are a separate stream
 - Landing masthead = 4-sticker hex collage; real headshot lives on About only
 - Conventions (voice, content rules, feed, stickers, JCR/pips, CI and pagedjs gotchas): `CLAUDE.md`
+- `gh` is installed at `/opt/homebrew/bin/gh` (logs from 2026-11-10 say it was absent; wrong). After a push, check CI with
+  `gh run list --limit 3`.
 - `git fetch` before any work here: this clone was 8 commits behind on 2026-10-21 and a session redid the OpenAlex
   drop from scratch (`logs/skilltree/2026-10-21_stale-clone-refresh.md`)
 - History: `logs/` and `logs/skilltree/`; prune records `logs/2026-09-02_bob-prune.md`,

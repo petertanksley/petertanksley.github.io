@@ -5,6 +5,10 @@
 #### **2026**
 
 ::: {.pub-item}
+29. Liu, Hexuan, J.C. Barnes, Francesco P. DiRienzo, **Peter T. Tanksley**, Calen Patrick Ryan, Andrew E. Teschendorff, & Daniel W. Belsky.<br>“The association between criminal justice contact and biological aging in late childhood and early adolescence: A longitudinal analysis.” *PNAS Nexus* (in press).
+:::
+
+::: {.pub-item}
 28. **Tanksley, Peter T.**, Matthew W. Logan, & J.C. Barnes.<br>“Correctional officer mortality in the United States, 2020–2023: Evidence from the National Occupational Mortality Surveillance program.” *American Journal of Public Health* (in press).
 :::
 

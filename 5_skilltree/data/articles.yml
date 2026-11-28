@@ -13,6 +13,56 @@
 # First-run areas and role values are GUESSES from titles and author position — review them.
 # Last extracted 2026-09-09 13:38 from tanksley_cv.qmd
 
+- id: liu_2026_association
+  title: 'The association between criminal justice contact and biological aging in
+    late childhood and early adolescence: A longitudinal analysis'
+  year: 2026
+  venue: PNAS Nexus
+  doi: ~
+  url: ~
+  citation: in press
+  cv_number: 29
+  authors:
+    - Hexuan Liu
+    - J.C. Barnes
+    - Francesco P. DiRienzo
+    - Peter T. Tanksley
+    - Calen Patrick Ryan
+    - Andrew E. Teschendorff
+    - Daniel W. Belsky
+  authors_cv: Liu, Hexuan, J.C. Barnes, Francesco P. DiRienzo, **Peter T. Tanksley**,
+    Calen Patrick Ryan, Andrew E. Teschendorff, & Daniel W. Belsky.
+  et_al: false
+  authors_n: 7
+  author_position: 4
+  status: in_press
+  role: contributing
+  areas:
+    biosocial: 2
+    criminology: 2
+    responders: 0
+  builds_on: []
+  tier: ~
+  featured: true
+  contribution:
+    conceptualization: 1
+    data: 0
+    analysis: 0
+    methods: 1
+    writing: 1
+    supervision: 0
+  effort: 2
+  effort_note: ~
+  blurb: Another great article led by Hexuan (UC). Here, we looked at the association
+    between arrest and measures of biological aging (epigenetic profile scores) in
+    The Future of Families and Child Wellbeing Study (FFCWS). A very interesting finding
+    emerged during the analysis related to cell-type composition. Arrested youths
+    were shifted more dramatically in their cell composition and this shift largely
+    explained the advanced biological age we observed in the group. More work on this
+    is underway.
+  sticker: liu_2026_association
+  motif: ~
+  tags: ~
 - id: tanksley_2026_correctional
   title: 'Correctional officer mortality in the United States, 2020–2023: Evidence
     from the National Occupational Mortality Surveillance program'
@@ -55,7 +105,7 @@
     with a new emphasis on correctional officers, using the same NOMS data.
   sticker: tanksley_2026_correctional
   motif: ~
-  tags: [mortality]
+  tags: mortality
 - id: schwaba_2026_robust
   title: Robust inference and correlates from genetic associations with personality
   year: 2026
@@ -281,7 +331,7 @@
     acknowledged that useful tip and presented the results in that format.
   sticker: tanksley_2026_clarifying
   motif: ~
-  tags: [mortality]
+  tags: mortality
 - id: martaindale_2026_public
   title: 'Public opinion and the immediate entry dilemma: A factorial survey experiment
     on active shooter response'
@@ -368,7 +418,7 @@
     rest is history.
   sticker: tanksley_2025_mortality
   motif: boots
-  tags: [mortality]
+  tags: mortality
 - id: blair_2025_we
   title: To what are we inferring? The widespread misuse of inferential testing in
     the most cited criminology and criminal justice journals

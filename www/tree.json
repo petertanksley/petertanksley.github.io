@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-11-20 09:28",
+    "generated": "2026-11-28 16:16",
     "hex_w": 100,
     "hex_h": 115.47,
     "width": 2781,
@@ -174,7 +174,7 @@
         "year": 2026,
         "path": "M2238.4,1142.4L1770.4,1953.0L834.4,1953.0L366.4,1142.4L834.4,331.8L1770.4,331.8Z",
         "n_cells": 54,
-        "n_used": 9,
+        "n_used": 10,
         "label_x": 1250.4,
         "label_y": 331.8,
         "label_over_hex": false
@@ -248,7 +248,7 @@
     "credit": ["conceptualization", "data", "analysis", "methods", "writing", "supervision"],
     "cites": {
       "source": "Google Scholar",
-      "as_of": "2026-11-20 09:28"
+      "as_of": "2026-11-23 08:38"
     },
     "impact": {
       "tiers": [5, 10, 25],
@@ -265,6 +265,58 @@
     }
   },
   "nodes": [
+    {
+      "id": "liu_2026_association",
+      "title": "The association between criminal justice contact and biological aging in late childhood and early adolescence: A longitudinal analysis",
+      "year": 2026,
+      "venue": "PNAS Nexus",
+      "doi": null,
+      "url": null,
+      "citation": "in press",
+      "link": null,
+      "cv_number": 29,
+      "authors_n": 7,
+      "author_position": 4,
+      "role": "contributing",
+      "status": "in_press",
+      "featured": true,
+      "areas": {
+        "biosocial": 2,
+        "criminology": 2,
+        "responders": 0
+      },
+      "weights": {
+        "biosocial": 0.5,
+        "criminology": 0.5,
+        "responders": 0
+      },
+      "dominant": "mixed",
+      "colour": "#80A1CB",
+      "contribution": {
+        "conceptualization": 1,
+        "data": 0,
+        "analysis": 0,
+        "methods": 1,
+        "writing": 1,
+        "supervision": 0
+      },
+      "scored": true,
+      "effort": 2,
+      "effort_note": null,
+      "blurb": "Another great article led by Hexuan (UC). Here, we looked at the association between arrest and measures of biological aging (epigenetic profile scores) in The Future of Families and Child Wellbeing Study (FFCWS). A very interesting finding emerged during the analysis related to cell-type composition. Arrested youths were shifted more dramatically in their cell composition and this shift largely explained the advanced biological age we observed in the group. More work on this is underway.",
+      "impact": null,
+      "cites": null,
+      "achievements": null,
+      "sticker_src": "www/hex/sm/liu_2026_association.png",
+      "x": 366.4,
+      "y": 1142.4,
+      "ring": 9,
+      "q": -9,
+      "r": 0,
+      "angle": 180,
+      "angle_error": 0,
+      "purity": 0.5
+    },
     {
       "id": "tanksley_2026_correctional",
       "title": "Correctional officer mortality in the United States, 2020–2023: Evidence from the National Occupational Mortality Surveillance program",
@@ -1165,7 +1217,7 @@
         "quartile": "Q1"
       },
       "cites": {
-        "n": 39,
+        "n": 40,
         "by_year": {
           "2023": 2,
           "2024": 2,
