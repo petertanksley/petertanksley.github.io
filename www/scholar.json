@@ -1,14 +1,14 @@
 {
   "meta": {
-    "fetched": "2026-11-20 09:28",
+    "fetched": "2026-11-23 08:38",
     "scholar_id": "YnIBrB8AAAAJ",
     "sources": {
       "scholar": "live"
     }
   },
   "scholar": {
-    "citations": 484,
-    "citations_5y": 468,
+    "citations": 485,
+    "citations_5y": 469,
     "h_index": 13,
     "h_index_5y": 13,
     "i10": 15,
@@ -44,7 +44,7 @@
       },
       {
         "year": 2026,
-        "cites": 177
+        "cites": 178
       }
     ]
   },
@@ -151,7 +151,7 @@
       "lineage": 0
     },
     "tanksley_2024_polygenic": {
-      "scholar": 39,
+      "scholar": 40,
       "scholar_by_year": {
         "2023": 2,
         "2024": 2,
@@ -350,6 +350,6 @@
   },
   "career": {
     "articles": 28,
-    "reviews": 17
+    "reviews": 18
   }
 }
