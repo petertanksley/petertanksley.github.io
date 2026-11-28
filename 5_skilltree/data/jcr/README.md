@@ -8,7 +8,7 @@ Rule (see `logs/skilltree/plans/2026-09-19_impact-factor-badges.md`): an article
 JCR year Y − 1. Years 2018 and 2019 can also come from the `JCRImpactFactor` CRAN package
 (covers JCR 2010–2019); the builder falls back to it when a CSV is missing.
 
-Export the same 22 journals for every year 2018–2025 (extra cells are free and let the rule change).
+Export the same 22 journals (PNAS Nexus, added 2026-11-28, makes 23) for every year 2018–2025 (extra cells are free and let the rule change).
 Titles as Clarivate spells them:
 
 | JCR title | JCR years the tree currently needs |
@@ -32,6 +32,7 @@ Titles as Clarivate spells them:
 | Lancet Regional Health - Americas | 2024, 2025 |
 | Nature | 2025 |
 | Nature Human Behaviour | 2022 |
+| PNAS Nexus | 2025 (`jcr_2025_pnas-nexus.csv`, hand-transcribed from the journal-profile PDF, 2026-11-28) |
 | PLoS ONE | 2022 |
 | Psychological Science | 2021 |
 | Social Science Research | 2021 |

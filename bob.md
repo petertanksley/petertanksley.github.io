@@ -42,8 +42,8 @@ sync: github
 
 ## Upcoming Milestones
 
-- When PNAS Nexus publishes the Liu paper: set `doi:`, `status: published`, `citation:` in `articles.yml`; add PNAS Nexus to a JCR
-  export in `5_skilltree/data/jcr/` for pips (no JIF data yet); rerun `build_journals.R`, `build_tree.R`, `render_cv_pubs.R`.
+- When PNAS Nexus publishes the Liu paper: set `doi:`, `status: published`, `citation:` in `articles.yml`; rerun `build_tree.R`, `render_cv_pubs.R`
+  (JIF 4.8 from JCR 2025 already in `jcr_2025_pnas-nexus.csv`; June/July 2027 JCR refresh should export it properly).
 - TBD, on signature: NIOSH HELD FY2027 intramural pilots, BCOPS DNAm ($125k) and BCOPS biological age ($100k), informally
   approved 2026-10-09 via Desta for the full requested amounts; ~$50k direct to Peter over two years. Nothing signed
   yet, so no CV line or news item until it is. Once signed: one `news.yml` item + CV grants line + two `grant` events in

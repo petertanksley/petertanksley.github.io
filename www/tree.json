@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-11-28 16:16",
+    "generated": "2026-11-28 16:20",
     "hex_w": 100,
     "hex_h": 115.47,
     "width": 2781,
@@ -304,7 +304,14 @@
       "effort": 2,
       "effort_note": null,
       "blurb": "Another great article led by Hexuan (UC). Here, we looked at the association between arrest and measures of biological aging (epigenetic profile scores) in The Future of Families and Child Wellbeing Study (FFCWS). A very interesting finding emerged during the analysis related to cell-type composition. Arrested youths were shifted more dramatically in their cell composition and this shift largely explained the advanced biological age we observed in the group. More work on this is underway.",
-      "impact": null,
+      "impact": {
+        "jif": 4.8,
+        "jcr_year": 2025,
+        "requested_year": 2025,
+        "nearest": false,
+        "tier": 0,
+        "quartile": "Q1"
+      },
       "cites": null,
       "achievements": null,
       "sticker_src": "www/hex/sm/liu_2026_association.png",

@@ -2,7 +2,7 @@
 # One record per venue string in articles.yml. jif / quartile are keyed by JCR year (Clarivate Journal Impact
 # Factor and best category quartile). A missing year means the journal had no JIF that year (emerging-sources
 # journals before JCR 2022) or was not in the export. build_tree.R reads the JCR year before the article's year.
-# Built 2026-09-19 15:46 from 8 file(s): jcr_2018.csv, jcr_2019.csv, jcr_2020.csv, jcr_2021.csv, jcr_2022.csv, jcr_2023.csv, jcr_2024.csv, jcr_2025.csv
+# Built 2026-11-28 16:20 from 9 file(s): jcr_2018.csv, jcr_2019.csv, jcr_2020.csv, jcr_2021.csv, jcr_2022.csv, jcr_2023.csv, jcr_2024.csv, jcr_2025_pnas-nexus.csv, jcr_2025.csv
 
 - venue: Aggression & Violent Behavior
   journal: yes
@@ -29,7 +29,7 @@
     '2024': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: American Journal of Criminal Justice
   journal: yes
   jcr_title: American Journal of Criminal Justice
@@ -55,7 +55,7 @@
     '2024': Q1
     '2025': Q2
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: American Journal of Public Health
   journal: yes
   jcr_title: AMERICAN JOURNAL OF PUBLIC HEALTH
@@ -71,7 +71,7 @@
     '2023': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: Behavior Genetics
   journal: yes
   jcr_title: BEHAVIOR GENETICS
@@ -97,7 +97,7 @@
     '2024': Q2
     '2025': Q2
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: BioRxiv
   journal: no
   note: preprint server; no impact factor
@@ -126,7 +126,7 @@
     '2024': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: Clinical Epigenetics
   journal: yes
   jcr_title: Clinical Epigenetics
@@ -142,7 +142,7 @@
     '2023': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: Clinical Psychological Science
   journal: yes
   jcr_title: Clinical Psychological Science
@@ -166,7 +166,7 @@
     '2024': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: Current Opinion in Psychology
   journal: yes
   jcr_title: Current Opinion in Psychology
@@ -190,7 +190,7 @@
     '2024': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: Frontiers of Sociology
   journal: yes
   jcr_title: Frontiers in Sociology
@@ -210,7 +210,7 @@
     '2024': Q1
     '2025': Q2
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: Journal of Criminal Justice
   journal: yes
   jcr_title: JOURNAL OF CRIMINAL JUSTICE
@@ -236,7 +236,7 @@
     '2024': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: Journal of Developmental & Life-Course Criminology
   journal: yes
   jcr_title: Journal of Developmental and Life-Course Criminology
@@ -260,7 +260,7 @@
     '2024': Q2
     '2025': Q3
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: Journal of Experimental Criminology
   journal: yes
   jcr_title: Journal of Experimental Criminology
@@ -286,7 +286,7 @@
     '2024': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: Journal of Occupational and Environmental Medicine
   journal: yes
   jcr_title: JOURNAL OF OCCUPATIONAL AND ENVIRONMENTAL MEDICINE
@@ -312,7 +312,7 @@
     '2024': Q3
     '2025': Q4
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: Journal of Personality & Social Psychology
   journal: yes
   jcr_title: JOURNAL OF PERSONALITY AND SOCIAL PSYCHOLOGY
@@ -338,7 +338,7 @@
     '2024': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: Journal of Research in Crime & Delinquency
   journal: yes
   jcr_title: JOURNAL OF RESEARCH IN CRIME AND DELINQUENCY
@@ -364,7 +364,7 @@
     '2024': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: MedRxiv
   journal: no
   note: preprint server; no impact factor
@@ -393,7 +393,7 @@
     '2024': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: Nature Human Behavior
   journal: yes
   jcr_title: Nature Human Behaviour
@@ -419,7 +419,7 @@
     '2024': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: PLoS ONE
   journal: yes
   jcr_title: PLoS One
@@ -445,7 +445,19 @@
     '2024': Q2
     '2025': Q2
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
+- venue: PNAS Nexus
+  journal: yes
+  jcr_title: PNAS NEXUS
+  issn: .na.character
+  eissn: 2752-6542
+  publisher: OXFORD UNIV PRESS
+  jif:
+    '2025': 4.8
+  quartile:
+    '2025': Q1
+  source: Journal Citation Reports (Clarivate) via the Texas State library; exports
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: Psychological Science
   journal: yes
   jcr_title: PSYCHOLOGICAL SCIENCE
@@ -471,7 +483,7 @@
     '2024': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: Social Science Research
   journal: yes
   jcr_title: SOCIAL SCIENCE RESEARCH
@@ -487,7 +499,7 @@
     '2023': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: The International Journal of Environmental Research and Public Health
   journal: yes
   jcr_title: International Journal of Environmental Research and Public Health
@@ -499,7 +511,7 @@
   quartile:
     '2021': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 - venue: The Lancet Regional Health - Americas
   journal: yes
   jcr_title: Lancet Regional Health-Americas
@@ -517,5 +529,5 @@
     '2024': Q1
     '2025': Q1
   source: Journal Citation Reports (Clarivate) via the Texas State library; exports
-    in 5_skilltree/data/jcr/, retrieved 2026-09-19
+    in 5_skilltree/data/jcr/, retrieved 2026-11-28
 
