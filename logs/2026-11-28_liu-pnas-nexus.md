@@ -11,4 +11,7 @@ Accepted at PNAS Nexus (manuscript PNASNEXUS-2026-00843RR). Added by hand as an 
 - The screenshot of the submission record lists reviewers; kept out of this public repo.
 - Same day, Monday's Scholar refresh (2026-11-23 snapshot) was committed on its own.
 
-Next: when the DOI resolves, set `doi:`, `status: published`, `citation:`, then add the journal to a JCR export and rebuild.
+- Pushed 2026-11-28 on Peter's explicit yes (`c7ac451..789a5cb`, four commits: Scholar refresh, paper, JIF, sticker). CI "Render and Publish" green in 1m1s, Pages deploy green. The node was checked in a local `quarto preview` only for placement and the sticker; hover/click was Peter's to judge. Not done: homepage and research-page `.worklist` blocks, a `news.yml` line.
+- The 2026-11-23 Scholar snapshot was committed and pushed unreviewed: whether the five stale histograms from 11-20 recovered was not checked.
+
+Next: when the DOI resolves, set `doi:`, `status: published`, `citation:` in `articles.yml`, then rerun `build_tree.R` and `render_cv_pubs.R` (the JIF is already in). Edit the hand-written worklist blocks if the paper is added there.

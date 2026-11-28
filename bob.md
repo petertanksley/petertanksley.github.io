@@ -35,9 +35,9 @@ sync: github
 
 ## This Week
 - [x] 2026-11-10 CV pushes (layout pass, R01 unfunded, NSF Co-PI roles, then a heading keep-with-content fix; `logs/2026-11-10_cv-layout-funding.md`): live PDF checked 2026-11-10, no stranded headings
-- [ ] Nothing due; weekly check runs itself Mondays (latest manual 2026-11-20: 484 citations, h 13, i10 15, nothing fired; five papers still carry stale histograms (Scholar chart soft block; see `logs/2026-11-20_scholar-refresh.md`), next run retries; pushed 11-20)
+- [ ] Nothing due; weekly check runs itself Mondays (latest manual 2026-11-20: 484 citations, h 13, i10 15, nothing fired; five papers still carry stale histograms (Scholar chart soft block; see `logs/2026-11-20_scholar-refresh.md`); the 11-23 auto run was pushed 11-28 without checking whether they recovered)
 - [x] Project hex stickers on the Projects page link like their titles (2026-11-10)
-- [x] 2026-11-28 added liu_2026_association (PNAS Nexus, in press, CV #29, 2/2 tie, sticker picked); `logs/2026-11-28_liu-pnas-nexus.md`
+- [x] 2026-11-28 added liu_2026_association (PNAS Nexus, in press, CV #29, 2/2 tie, sticker and JIF done, pushed, CI green; `logs/2026-11-28_liu-pnas-nexus.md`
 - [ ] Optional: one line on the Projects page saying why anatomogramdata exists
 
 ## Upcoming Milestones
