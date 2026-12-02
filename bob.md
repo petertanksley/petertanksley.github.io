@@ -38,7 +38,7 @@ sync: github
 - [ ] Nothing due; weekly check runs itself Mondays (latest manual 2026-11-20: 484 citations, h 13, i10 15, nothing fired; five papers still carry stale histograms (Scholar chart soft block; see `logs/2026-11-20_scholar-refresh.md`); checked 2026-12-02 on the 11-30 snapshot: every cited paper has a histogram within 1-4 of its total, so recovered; 11-30 refresh 489 citations, h 13, i10 15, pushed 12-02)
 - [x] Project hex stickers on the Projects page link like their titles (2026-11-10)
 - [x] 2026-11-28 added liu_2026_association (PNAS Nexus, in press, CV #29, 2/2 tie, sticker and JIF done, pushed, CI green; `logs/2026-11-28_liu-pnas-nexus.md`
-- [ ] Optional: one line on the Projects page saying why anatomogramdata exists
+- [x] 2026-12-02 anatomogramdata blurb on the Projects page now leads with why it exists (committed, not yet pushed)
 
 ## Upcoming Milestones
 
