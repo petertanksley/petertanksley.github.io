@@ -1,14 +1,14 @@
 {
   "meta": {
-    "fetched": "2026-11-23 08:38",
+    "fetched": "2026-11-30 08:30",
     "scholar_id": "YnIBrB8AAAAJ",
     "sources": {
       "scholar": "live"
     }
   },
   "scholar": {
-    "citations": 485,
-    "citations_5y": 469,
+    "citations": 489,
+    "citations_5y": 473,
     "h_index": 13,
     "h_index_5y": 13,
     "i10": 15,
@@ -44,11 +44,17 @@
       },
       {
         "year": 2026,
-        "cites": 178
+        "cites": 182
       }
     ]
   },
   "articles": {
+    "liu_2026_association": {
+      "scholar": null,
+      "scholar_by_year": null,
+      "scholar_by_year_n": null,
+      "lineage": 0
+    },
     "tanksley_2026_correctional": {
       "scholar": null,
       "scholar_by_year": null,
@@ -56,7 +62,7 @@
       "lineage": 0
     },
     "schwaba_2026_robust": {
-      "scholar": 44,
+      "scholar": 45,
       "scholar_by_year": {
         "2025": 9,
         "2026": 32
@@ -79,7 +85,7 @@
       "lineage": 0
     },
     "wooldredge_2026_upstream": {
-      "scholar": 3,
+      "scholar": 4,
       "scholar_by_year": {
         "2026": 3
       },
@@ -99,7 +105,7 @@
       "lineage": 0
     },
     "tanksley_2025_mortality": {
-      "scholar": 6,
+      "scholar": 7,
       "scholar_by_year": {
         "2026": 6
       },
@@ -123,7 +129,7 @@
       "lineage": 0
     },
     "desteiguer_2025_stability": {
-      "scholar": 20,
+      "scholar": 19,
       "scholar_by_year": {
         "2024": 3,
         "2025": 6,
@@ -193,7 +199,7 @@
       "lineage": 0
     },
     "williams_2023_guidelines": {
-      "scholar": 30,
+      "scholar": 31,
       "scholar_by_year": {
         "2023": 3,
         "2024": 7,
@@ -340,7 +346,7 @@
       "lineage": 0
     },
     "williams_2026_genomic": {
-      "scholar": 2,
+      "scholar": 3,
       "scholar_by_year": {
         "2026": 2
       },
@@ -349,7 +355,7 @@
     }
   },
   "career": {
-    "articles": 28,
+    "articles": 29,
     "reviews": 18
   }
 }
