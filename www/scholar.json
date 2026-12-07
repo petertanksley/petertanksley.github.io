@@ -1,14 +1,14 @@
 {
   "meta": {
-    "fetched": "2026-11-30 08:30",
+    "fetched": "2026-12-07 08:39",
     "scholar_id": "YnIBrB8AAAAJ",
     "sources": {
       "scholar": "live"
     }
   },
   "scholar": {
-    "citations": 489,
-    "citations_5y": 473,
+    "citations": 497,
+    "citations_5y": 481,
     "h_index": 13,
     "h_index_5y": 13,
     "i10": 15,
@@ -44,7 +44,7 @@
       },
       {
         "year": 2026,
-        "cites": 182
+        "cites": 189
       }
     ]
   },
@@ -129,7 +129,7 @@
       "lineage": 0
     },
     "desteiguer_2025_stability": {
-      "scholar": 19,
+      "scholar": 21,
       "scholar_by_year": {
         "2024": 3,
         "2025": 6,
@@ -222,7 +222,7 @@
       "lineage": 0
     },
     "wertz_2023_genetic": {
-      "scholar": 33,
+      "scholar": 34,
       "scholar_by_year": {
         "2023": 1,
         "2024": 8,
@@ -233,7 +233,7 @@
       "lineage": 0
     },
     "langevin_2022_life": {
-      "scholar": 37,
+      "scholar": 38,
       "scholar_by_year": {
         "2022": 1,
         "2023": 3,
@@ -245,7 +245,7 @@
       "lineage": 0
     },
     "raffington_2022_socially": {
-      "scholar": 66,
+      "scholar": 67,
       "scholar_by_year": {
         "2021": 1,
         "2022": 4,
@@ -281,7 +281,7 @@
       "lineage": 0
     },
     "tanksley_2020_identifying": {
-      "scholar": 35,
+      "scholar": 37,
       "scholar_by_year": {
         "2020": 1,
         "2021": 2,
@@ -346,7 +346,7 @@
       "lineage": 0
     },
     "williams_2026_genomic": {
-      "scholar": 3,
+      "scholar": 4,
       "scholar_by_year": {
         "2026": 2
       },
