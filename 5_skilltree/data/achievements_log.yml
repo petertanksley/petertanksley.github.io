@@ -132,4 +132,20 @@
   box: Podium Box
   rank: 2
   featured: true
+- key: citations-century-2026-12-08
+  id: citations-century
+  date: '2026-12-08'
+  since: '2026-12-07'
+  metric: scholar.citations
+  old: 497
+  new: 500
+  title: Somebody Read the Appendix.
+  body: Your work has been cited 500 times. Somewhere in there is a paper that cited
+    you in order to disagree, and it counts the same as the rest. Metrics do not hold
+    grudges. You do.
+  reward: 'Reward: You''ve received a Gold Appendix Box!'
+  tier: Gold
+  box: Appendix Box
+  rank: 3
+  featured: true
 
