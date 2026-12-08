@@ -18,6 +18,13 @@
 #   images       optional, several photos as a two-up grid (news page only):
 #                a list of {src, alt, position?}; position is a CSS
 #                object-position (e.g. "left center") to steer the 3:4 crop
+- date: 2026-12-08
+  id: citations-500
+  title: "Cited five hundred times, which is five hundred more than I planned on"
+  description: >
+    Google Scholar ticked over to 500 this week, and the site handed me
+    [a Gold Appendix Box](achievements.html#citations-century-2026-12-08) for
+    it.
 - date: 2026-10-26
   id: iacp-2026
   title: "Two panels at IACP 2026 in Orlando, one of them a first"
