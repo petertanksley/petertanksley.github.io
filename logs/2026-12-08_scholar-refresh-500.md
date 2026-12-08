@@ -10,8 +10,10 @@
 
 ## State after
 
-- Committed locally: snapshot `5_skilltree/data/scholar/2026-12-08.json`, `www/scholar.json`, the ledger,
-  `www/tree.json`, bob.md, this log. Not pushed at the time of writing; the 12-07 log commit `0b3a6cb` is also still
-  local.
-- No `news.yml` line written for the 500. Achievements are a separate stream; a hand-written news item is Peter's call.
+- Committed as `41d62e6` (snapshot `5_skilltree/data/scholar/2026-12-08.json`, `www/scholar.json`, the ledger,
+  `www/tree.json`, bob.md, this log) and pushed with the 12-07 log commit `0b3a6cb` on Peter's yes. CI green in 48 s,
+  Pages deployed, live `scholar.json` reads 500.
+- Peter then asked for a news line: `news.yml` entry `citations-500` ("Cited five hundred times, which is five hundred
+  more than I planned on"), linking to `achievements.html#citations-century-2026-12-08`. Rendered locally; homepage and
+  news page both show it. Committed locally, awaiting a separate push approval.
 - Next automatic event: weekly check Monday 2026-12-14.
