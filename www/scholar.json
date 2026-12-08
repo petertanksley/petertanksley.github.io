@@ -1,14 +1,14 @@
 {
   "meta": {
-    "fetched": "2026-12-07 08:39",
+    "fetched": "2026-12-08 11:10",
     "scholar_id": "YnIBrB8AAAAJ",
     "sources": {
       "scholar": "live"
     }
   },
   "scholar": {
-    "citations": 497,
-    "citations_5y": 481,
+    "citations": 500,
+    "citations_5y": 484,
     "h_index": 13,
     "h_index_5y": 13,
     "i10": 15,
@@ -44,7 +44,7 @@
       },
       {
         "year": 2026,
-        "cites": 189
+        "cites": 191
       }
     ]
   },
@@ -62,7 +62,7 @@
       "lineage": 0
     },
     "schwaba_2026_robust": {
-      "scholar": 45,
+      "scholar": 46,
       "scholar_by_year": {
         "2025": 9,
         "2026": 32
@@ -222,7 +222,7 @@
       "lineage": 0
     },
     "wertz_2023_genetic": {
-      "scholar": 34,
+      "scholar": 36,
       "scholar_by_year": {
         "2023": 1,
         "2024": 8,
