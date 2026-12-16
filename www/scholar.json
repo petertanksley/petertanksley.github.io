@@ -1,14 +1,14 @@
 {
   "meta": {
-    "fetched": "2026-12-08 11:10",
+    "fetched": "2026-12-16 11:26",
     "scholar_id": "YnIBrB8AAAAJ",
     "sources": {
       "scholar": "live"
     }
   },
   "scholar": {
-    "citations": 500,
-    "citations_5y": 484,
+    "citations": 505,
+    "citations_5y": 489,
     "h_index": 13,
     "h_index_5y": 13,
     "i10": 15,
@@ -36,15 +36,15 @@
       },
       {
         "year": 2024,
-        "cites": 80
+        "cites": 79
       },
       {
         "year": 2025,
-        "cites": 127
+        "cites": 123
       },
       {
         "year": 2026,
-        "cites": 191
+        "cites": 201
       }
     ]
   },
@@ -189,7 +189,7 @@
       "lineage": 0
     },
     "tanksley_2023_history": {
-      "scholar": 15,
+      "scholar": 16,
       "scholar_by_year": {
         "2024": 4,
         "2025": 5,
@@ -199,7 +199,7 @@
       "lineage": 0
     },
     "williams_2023_guidelines": {
-      "scholar": 31,
+      "scholar": 32,
       "scholar_by_year": {
         "2023": 3,
         "2024": 7,
@@ -210,7 +210,7 @@
       "lineage": 0
     },
     "raffington_2023_associations": {
-      "scholar": 40,
+      "scholar": 41,
       "scholar_by_year": {
         "2022": 2,
         "2023": 1,
@@ -222,7 +222,7 @@
       "lineage": 0
     },
     "wertz_2023_genetic": {
-      "scholar": 36,
+      "scholar": 37,
       "scholar_by_year": {
         "2023": 1,
         "2024": 8,
@@ -245,7 +245,7 @@
       "lineage": 0
     },
     "raffington_2022_socially": {
-      "scholar": 67,
+      "scholar": 68,
       "scholar_by_year": {
         "2021": 1,
         "2022": 4,
@@ -356,6 +356,6 @@
   },
   "career": {
     "articles": 29,
-    "reviews": 18
+    "reviews": 19
   }
 }
