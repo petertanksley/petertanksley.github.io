@@ -79,6 +79,8 @@ is the one way to rewrite history from today's rules.
 | `ladder` on any single paper's citations, quarters 1 / 10 / 25 / 50 / 100 | first kill, then crossing counts | Bronze (lead-author papers only), Silver, Gold, Platinum, Legendary |
 | `ladder` on a root paper's descendants (`lineage`, from `builds_on`), 1 / 3 / 5 / 10 | founding a guild | Silver, Gold, Platinum, Legendary; Heirloom Box |
 | `round every: 100` on total citations | crossing a count | Silver at 100s, Gold at 500, Platinum at 1000 |
+| `year_beat` on Scholar's per-year count (2026-12-16) | beating your own record | none: a joke reward, once a year |
+| `year_first`, every 100 / every 1000, on a year's count (2026-12-16) | first time you do X | Bronze / Silver; Calendar Box |
 | `revival` on a dormant paper's Scholar count (Necromancy, 2026-10-03; Scholar since 2026-10-10) | raising the dead | Gold, flat; Phylactery Box (Archive Box on mortality papers) |
 | hand-logged events (`trigger: manual`, 2026-10-03) | Benefactor boxes, boss kills | talk Silver, grant Gold, award Platinum, media Bronze, IRB first try Legendary (tenure Celestial cut 2026-10-11) |
 | `ladder` on `career.reviews` 10 / 25 / 50 / 100 | crossing a count | Bronze at every rung: reviews have a Bronze ceiling, ever |
@@ -130,6 +132,19 @@ Snapshots before 2026-10-04 lack the Scholar histogram, so nothing fires across 
 `mortality` in `articles.yml` (`tags`, a judgement field `extract_cv.R` preserves) take the rule's `by_tag` wording:
 the paper wakes, is dusted off, turns up in the archive; never rising-from-the-dead imagery near a paper about people
 who died. Same "first blood" problem as 09-19.
+
+**Annual rules** (Peter, 2026-12-16: "track citations per year", "they need to not be a big deal"). Scholar's
+histogram is an array of `{year, cites}` in `scholar.by_year`, which `dig()` cannot reach, so `year_beat` and
+`year_first` read it directly in `check_achievements.R` (`annual()`), taking the year from the snapshot date. `year-beat`
+fires once a year when the running count passes last year's total (a joke reward, no box). `year-century` / `year-thousand`
+fire the first time any calendar year reaches a multiple of 100 / 1000 (a year first reaching 200 only counts if no
+earlier year reached it; Bronze / Silver Calendar Box; a thousand silences the hundred in the same tick). Jitter guard:
+Scholar's histogram wobbles by a cite or three (2025 read 127, then 123), so "first time" is judged against the highest
+count any earlier year showed in any snapshot and against the peak the year had already reached, and the ledger key is
+stable (`year-beat-<year>`, `year-century-<rung>`) so a dip and re-cross cannot add a second card. These are
+career-level entries (no paper): they ride on the character sheet and, being featured, can be the homepage card.
+Forward only: 2026 passed 2025's total before the first snapshot (09-18) and 2025's first 100 is pre-history, so
+neither fires; the first `year-century` is 200 (2026-12-16) and the first `year-beat` arrives in 2027.
 
 **Forward only** (Peter, 2026-10-03): achievements pop up as things happen. No dump of the past on entering the
 dungeon. The one exception is a cumulative milestone (30th article, 50th review), which counts the whole history and

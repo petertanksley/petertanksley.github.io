@@ -171,7 +171,7 @@ Exception: the CV (`2_cv/`) is formal and stays formal. Publication titles there
   talks / grants / awards etc. are hand-appended to `data/achievements_manual.yml` as they happen (append-only; `--log`
   renders new ones). **Forward only**: no retrospective achievements except cumulative milestones (`career.*` ladders).
   Reviews are counted from the `/bob review` archive; publish the count only, never a journal or date (blind review).
-  Details in `5_skilltree/ACHIEVEMENTS.md`.
+  **Annual rules** (2026-12-16): `year_beat` (this year passes last year) and `year_first` (first calendar year to reach each 100 / 1000, Bronze / Silver Calendar Box) read `scholar.by_year` with stable ledger keys so Scholar jitter cannot re-fire them; they are small perks, not events. Details in `5_skilltree/ACHIEVEMENTS.md`.
 - **Impact-factor pips** (2026-09-19): 1-3 gold dots inside a hex's top vertex mark the venue's Clarivate JIF in
   the JCR year **before** the article's year (`JIF_LAG`), at `IMPACT_TIERS` 5 / 10 / 25 in `build_tree.R`; the panel
   prints the number, the JCR year and the band definition for every node with a JIF, the tooltip a terse suffix.

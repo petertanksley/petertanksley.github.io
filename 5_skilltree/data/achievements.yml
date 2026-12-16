@@ -25,6 +25,12 @@
 #            revival   (Necromancy) fires when a dormant paper's count rises: at least `min_age` years old and no
 #                      citations in the last `dormant_years` complete calendar years nor the current one, judged from
 #                      articles.<id>.scholar_by_year in the OLD snapshot. Needs it in both snapshots (from 2026-10-04)
+#            year_beat   (2026-12-16) fires once a year, when this calendar year's running citation count passes last year's
+#                      total. Reads scholar.by_year (an array of {year, cites}); fills {year} {prevyear} {prev}
+#            year_first  fires when this year's count first reaches a multiple of `every` that no earlier calendar year ever
+#                      reached (judged against the highest count any earlier year showed in any snapshot, so Scholar jitter
+#                      cannot re-fire it); fills {year} {rung} {best}. Both annual triggers are forward-only, use stable
+#                      keys (<id>-<year> / <id>-<rung>) and read the year off the snapshot date, never the clock
 #            manual    never fires from snapshots: the template for one `kind` of hand-logged event in
 #                      data/achievements_manual.yml ({what} {where} {note} {year}); --log renders new events
 #   suppresses  [rule ids]: when this rule fires, those rules' firings in the same snapshot pair are dropped
@@ -103,6 +109,75 @@
       - {at: 100, tier: Silver}
       - {at: 500, tier: Gold}
       - {at: 1000, tier: Platinum}
+
+# 2026-12-16 (Peter): citations per calendar year. Small perks, not events: a joke reward for beating last year, a
+# Bronze box for the first year to reach each hundred, a Silver one for each thousand. Annual triggers, see the header.
+- id: year-beat
+  metric: scholar.by_year
+  trigger: year_beat
+  title:
+    - "Personal Best, Allegedly."
+    - "You Have Outcited Last Year's You."
+    - "The Calendar Is Losing."
+  body:
+    - >-
+      Your {year} citations have passed all of {prevyear}, which finished on {prev}, and the year is not even over.
+      Racing yourself is the one contest where second place is also you.
+    - >-
+      {year} is now ahead of {prevyear}'s total of {prev}. Last year did nothing to deserve this, and neither did you;
+      the citations arrived on their own, which is the best kind.
+    - >-
+      More citations so far in {year} than in all of {prevyear} ({prev}). Your past self has been informed and
+      cannot find it in itself to care.
+  reward:
+    - "None. The bar for next year is now this year's total. Congratulations on raising it."
+    - "A mild urge to open Google Scholar again. Resist it. You will not."
+    - "Nothing. Beating last year is what a year is for."
+
+- id: year-century
+  metric: scholar.by_year
+  trigger: year_first
+  every: 100
+  title:
+    - "Quite a Year."
+    - "Calendar Overachiever."
+    - "Round Numbers Are Free."
+  body:
+    - >-
+      {new} citations so far in {year}, which makes it the first year of yours to reach {rung}. The earlier years were
+      not slackers; they simply ran out of calendar.
+    - >-
+      {year} has passed {rung} citations, a line no earlier year of yours crossed. The number is arbitrary and the
+      satisfaction is real, which is the whole business model of metrics.
+    - >-
+      A new high-water mark: {new} citations in {year}, past the {rung} that no earlier year reached. Round numbers
+      cost nothing, so you may have one.
+  reward:
+    type: Calendar Box
+    tier: Bronze
+
+- id: year-thousand
+  metric: scholar.by_year
+  trigger: year_first
+  every: 1000
+  suppresses: [year-century]
+  title:
+    - "Four Digits in One Year."
+    - "The Almanac Needs a Bigger Page."
+    - "A Thousand Little Votes of Confidence."
+  body:
+    - >-
+      {new} citations in {year} alone, the first year of yours to reach {rung}. Somebody has been reading the
+      appendix in bulk.
+    - >-
+      {year} has passed {rung} citations, which no earlier year of yours came near. At this rate the calendar will
+      have to be told.
+    - >-
+      {new} citations so far this year, past the {rung} that no earlier year reached. It is still only one number, and
+      it is a very large one.
+  reward:
+    type: Calendar Box
+    tier: Silver
 
 - id: i10-up
   metric: scholar.i10

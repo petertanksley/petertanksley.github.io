@@ -148,4 +148,20 @@
   box: Appendix Box
   rank: 3
   featured: true
+- key: year-century-200
+  id: year-century
+  date: '2026-12-16'
+  since: '2026-12-14'
+  metric: scholar.by_year
+  old: 196
+  new: 201
+  title: Calendar Overachiever.
+  body: 2026 has passed 200 citations, a line no earlier year of yours crossed. The
+    number is arbitrary and the satisfaction is real, which is the whole business
+    model of metrics.
+  reward: 'Reward: You''ve received a Bronze Calendar Box!'
+  tier: Bronze
+  box: Calendar Box
+  rank: 1
+  featured: true
 

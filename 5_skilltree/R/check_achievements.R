@@ -14,7 +14,8 @@
 #   ... --manual <file>                                       manual-event file elsewhere (tests)
 # Triggers: step (any increase), round (crosses a multiple of `every`), threshold (reaches `at` once),
 # log10 (reaches a new power of ten), ladder (reaches a rung `at` of the reward tier ladder that old had not),
-# revival (a dormant paper's count rises; reads articles.<id>.scholar_by_year), manual (never fires from snapshots: a
+# year_beat / year_first (this year's count passes last year's total / first reaches a multiple of `every` no earlier year
+# reached; read scholar.by_year, stable keys), revival (a dormant paper's count rises; reads articles.<id>.scholar_by_year), manual (never fires from snapshots: a
 # template for hand-logged events in data/achievements_manual.yml, rendered and merged by --log and --replay).
 #
 # The ledger is committed: every fired achievement is written out in full (rendered text, metric, old and new
@@ -118,6 +119,37 @@ revived <- function(r, old, new, old_date, new_date, o, n) {
   max(silent, 1L)
 }
 
+# Annual rules (Peter, 2026-12-16). Scholar's per-year histogram is an ARRAY of {year, cites} in each snapshot
+# (scholar.by_year), so dig() cannot reach it; these two triggers read it directly. The year is the NEW snapshot's
+# calendar year, never the clock. Both are forward-only (a snapshot without by_year is skipped, never zero-filled) and
+# jitter-proof: Scholar's histogram wobbles by a cite or three (2025 read 127, then 123), so "first time" is judged
+# against the PEAK the year had reached in every earlier snapshot, and the ledger key is stable (rule + rung/year).
+#   year_beat   this year's running count passes last year's total (once a year)
+#   year_first  this year's count reaches a multiple of `every` that NO earlier calendar year ever reached (the best
+#               prior year is the highest count any earlier year showed in any snapshot, so a dip cannot re-fire it)
+snap_cache <- new.env()
+snap_of    <- function(f) { k <- basename(f); if (is.null(snap_cache[[k]])) snap_cache[[k]] <- read_json(f); snap_cache[[k]] }
+year_cites <- function(snap, y) {                                 # NA when the snapshot has no histogram at all
+  by <- snap$scholar$by_year; if (is.null(by)) return(NA_real_)
+  v <- keep(by, ~ identical(as.integer(.x$year), as.integer(y))); if (length(v)) as.numeric(v[[1]]$cites) else 0 }
+annual <- function(r, old, new, old_date, new_date) {
+  Y <- as.integer(substr(new_date, 1, 4)); n <- year_cites(new, Y); o <- year_cites(old, Y)
+  if (is.na(n) || is.na(o)) return(NULL)
+  fs    <- files[map_chr(files, date_of) <= new_date]
+  early <- fs[map_chr(fs, date_of) <= old_date & substr(map_chr(fs, date_of), 1, 4) == as.character(Y)]
+  peak  <- max(c(0, map_dbl(early, ~ year_cites(snap_of(.x), Y)), na.rm = TRUE))     # highest this year had been before `new`
+  if (identical(r$trigger, "year_beat")) {
+    prev <- year_cites(new, Y - 1)
+    if (is.na(prev) || prev <= 0 || !(n > prev && peak <= prev)) return(NULL)
+    return(list(o = o, n = n, key = paste(r$id, Y, sep = "-"), extra = list(year = Y, prevyear = Y - 1, prev = prev)))
+  }
+  by_best <- map_dbl(fs, function(f) { by <- snap_of(f)$scholar$by_year %||% list()
+    max(c(0, map_dbl(keep(by, ~ as.integer(.x$year) < Y), ~ as.numeric(.x$cites)))) })
+  best <- max(c(0, by_best)); rung <- (n %/% r$every) * r$every
+  if (rung < r$every || rung <= best || rung <= peak) return(NULL)
+  list(o = o, n = n, key = paste(r$id, rung, sep = "-"), extra = list(year = Y, rung = rung, best = best))
+}
+
 # everything that fires between two snapshots, rendered; `quiet` suppresses the per-achievement printout (replay)
 fire <- function(old_file, new_file, quiet = FALSE) {
   old <- read_json(old_file); new <- read_json(new_file)
@@ -128,9 +160,11 @@ fire <- function(old_file, new_file, quiet = FALSE) {
   age_ok <- function(r, date) is.null(r$min_age) || is.null(r$paper) || (as.integer(substr(date, 1, 4)) - r$paper$year) >= r$min_age
   for (r in rules) {
     if (!age_ok(r, new_date)) next
-    o <- dig(old, r$metric); n <- dig(new, r$metric)
+    ann <- NULL                                                 # annual triggers compute their own o, n, key and fill-ins
+    if (r$trigger %in% c("year_beat", "year_first")) { ann <- annual(r, old, new, old_date, new_date); if (is.null(ann)) next; o <- ann$o; n <- ann$n
+    } else { o <- dig(old, r$metric); n <- dig(new, r$metric) }
     if (is.na(n)) next
-    extra <- NULL
+    extra <- if (is.null(ann)) NULL else map(ann$extra, format)
     if (identical(r$trigger, "revival")) {                     # judged on the raw values: no zero-fill, old must be eligible too
       rv <- revived(r, old, new, old_date, new_date, o, n); if (is.null(rv)) next
       extra <- list(silent = format(rv), ys = if (rv == 1) "" else "s")
@@ -147,9 +181,10 @@ fire <- function(old_file, new_file, quiet = FALSE) {
       log10     = rung(n) > rung(o),
       ladder    = { at <- map_dbl(rungs_of(r), "at"); length(at) > 0 && any(n >= at & o < at) },
       revival   = TRUE,                                        # revived() already decided
+      year_beat = TRUE, year_first = TRUE,                     # annual() already decided
       stop("unknown trigger '", r$trigger, "' in rule ", r$id))
     if (!hit) next
-    key <- paste(r$id, new_date, sep = "-")
+    key <- if (is.null(ann)) paste(r$id, new_date, sep = "-") else ann$key     # annual keys are stable: rule + year or rung
     rw <- reward_of(r, o, n, key, extra)
     num <- function(x) if (x == round(x)) as.integer(x) else x          # whole counts print as 12, not 12.0
     a <- list(key = key, id = r$id, date = new_date, since = old_date, metric = r$metric,

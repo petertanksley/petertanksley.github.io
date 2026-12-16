@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-16 11:26",
+    "generated": "2026-12-16 11:45",
     "hex_w": 100,
     "hex_h": 115.47,
     "width": 2781,
@@ -11,9 +11,17 @@
       "scale": 1.45,
       "sticker_src": "www/hex/sm/puzzled.png",
       "achievements": {
-        "n": 6,
+        "n": 7,
         "best": "Gold",
         "items": [
+          {
+            "key": "year-century-200",
+            "date": "2026-12-16",
+            "title": "Calendar Overachiever.",
+            "tier": "Bronze",
+            "box": "Calendar Box",
+            "reward": "Reward: You've received a Bronze Calendar Box!"
+          },
           {
             "key": "citations-century-2026-12-08",
             "date": "2026-12-08",
@@ -268,8 +276,8 @@
     "achievements": {
       "label": "Achievements earned",
       "page": "achievements.html",
-      "total": 9,
-      "latest": "2026-12-08"
+      "total": 10,
+      "latest": "2026-12-16"
     }
   },
   "nodes": [
