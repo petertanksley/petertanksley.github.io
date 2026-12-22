@@ -1,14 +1,14 @@
 {
   "meta": {
-    "fetched": "2026-12-16 11:26",
+    "fetched": "2026-12-21 08:30",
     "scholar_id": "YnIBrB8AAAAJ",
     "sources": {
       "scholar": "live"
     }
   },
   "scholar": {
-    "citations": 505,
-    "citations_5y": 489,
+    "citations": 512,
+    "citations_5y": 496,
     "h_index": 13,
     "h_index_5y": 13,
     "i10": 15,
@@ -44,7 +44,7 @@
       },
       {
         "year": 2026,
-        "cites": 201
+        "cites": 205
       }
     ]
   },
@@ -62,7 +62,7 @@
       "lineage": 0
     },
     "schwaba_2026_robust": {
-      "scholar": 46,
+      "scholar": 48,
       "scholar_by_year": {
         "2025": 9,
         "2026": 32
@@ -105,7 +105,7 @@
       "lineage": 0
     },
     "tanksley_2025_mortality": {
-      "scholar": 7,
+      "scholar": 8,
       "scholar_by_year": {
         "2026": 6
       },
@@ -113,7 +113,7 @@
       "lineage": 2
     },
     "blair_2025_we": {
-      "scholar": 6,
+      "scholar": 7,
       "scholar_by_year": {
         "2026": 5
       },
@@ -157,7 +157,7 @@
       "lineage": 0
     },
     "tanksley_2024_polygenic": {
-      "scholar": 40,
+      "scholar": 41,
       "scholar_by_year": {
         "2023": 2,
         "2024": 2,
@@ -178,7 +178,7 @@
       "lineage": 0
     },
     "willems_2024_self": {
-      "scholar": 16,
+      "scholar": 17,
       "scholar_by_year": {
         "2023": 2,
         "2024": 4,
@@ -210,7 +210,7 @@
       "lineage": 0
     },
     "raffington_2023_associations": {
-      "scholar": 41,
+      "scholar": 42,
       "scholar_by_year": {
         "2022": 2,
         "2023": 1,

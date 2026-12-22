@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-16 11:45",
+    "generated": "2026-12-21 08:30",
     "hex_w": 100,
     "hex_h": 115.47,
     "width": 2781,
@@ -264,7 +264,7 @@
     "credit": ["conceptualization", "data", "analysis", "methods", "writing", "supervision"],
     "cites": {
       "source": "Google Scholar",
-      "as_of": "2026-12-16 11:26"
+      "as_of": "2026-12-21 08:30"
     },
     "impact": {
       "tiers": [5, 10, 25],
@@ -447,7 +447,7 @@
         "quartile": "Q1"
       },
       "cites": {
-        "n": 46,
+        "n": 48,
         "by_year": {
           "2025": 9,
           "2026": 32
@@ -826,7 +826,7 @@
         "quartile": "Q1"
       },
       "cites": {
-        "n": 7,
+        "n": 8,
         "by_year": {
           "2026": 6
         }
@@ -903,7 +903,7 @@
         "quartile": "Q1"
       },
       "cites": {
-        "n": 6,
+        "n": 7,
         "by_year": {
           "2026": 5
         }
@@ -1240,7 +1240,7 @@
         "quartile": "Q1"
       },
       "cites": {
-        "n": 40,
+        "n": 41,
         "by_year": {
           "2023": 2,
           "2024": 2,
@@ -1373,7 +1373,7 @@
         "quartile": "Q1"
       },
       "cites": {
-        "n": 16,
+        "n": 17,
         "by_year": {
           "2023": 2,
           "2024": 4,
@@ -1573,7 +1573,7 @@
         "quartile": "Q1"
       },
       "cites": {
-        "n": 41,
+        "n": 42,
         "by_year": {
           "2022": 2,
           "2023": 1,
