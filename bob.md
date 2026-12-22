@@ -9,7 +9,7 @@ deadline: null
 target: null
 effort_remaining: monitoring (weekly auto-check to review/push; annual JCR refresh each June/July; news/pubs as they happen)
 weekly_commitment: 1h
-last_updated: 2026-12-16
+last_updated: 2026-12-22
 repo: https://github.com/petertanksley/petertanksley.github.io
 blockers: null
 blocking_others: null
@@ -26,9 +26,8 @@ sync: github
 
 ## Start Here Next Session
 
-- State 2026-12-16: clone level with GitHub as of 21f188a; 12-14 and 12-16 snapshots plus the per-year achievement rules
-  committed locally, not pushed. Open: should small perks headline the homepage card (`featured: false`)?
-  Still `git fetch` first (see Notes).
+- State 2026-12-22: 12-21 weekly refresh (512 citations) and the 12-16 per-year achievement rules are on GitHub.
+  Open: should small perks headline the homepage card (`featured: false`)? Still `git fetch` first (see Notes).
 - Scholar refresh is automatic: laptop launchd job, Mondays 08:30, refreshes + notifies, never commits (CLAUDE.md
   "Weekly check"). When it notifies: review, then commit + push the snapshot, `scholar.json`, ledger, `tree.json`.
 - Publications change in `5_skilltree/data/articles.yml`, never in the CV: edit → rate in the Shiny app if new →
@@ -36,7 +35,7 @@ sync: github
 
 ## This Week
 - [x] 2026-11-10 CV pushes (layout pass, R01 unfunded, NSF Co-PI roles, then a heading keep-with-content fix; `logs/2026-11-10_cv-layout-funding.md`): live PDF checked 2026-11-10, no stranded headings
-- [ ] Nothing due; weekly check runs itself Mondays (latest manual 2026-11-20: 484 citations, h 13, i10 15, nothing fired; five papers still carry stale histograms (Scholar chart soft block; see `logs/2026-11-20_scholar-refresh.md`); checked 2026-12-02 on the 11-30 snapshot: every cited paper has a histogram within 1-4 of its total, so recovered; 11-30 refresh 489 citations, h 13, i10 15, pushed 12-02; 12-07 refresh 497 citations, h 13, i10 15, nothing fired, pushed 12-07; 12-08 manual refresh 500 citations, h 13, i10 15, `citations-century` Gold fired, pushed 12-08, news line `citations-500` added, `logs/2026-12-08_scholar-refresh-500.md`; 12-14 weekly 504, nothing fired; 12-16 manual refresh 505, 2026 year count 201, nothing fired, committed not pushed; per-year citation rules added and `year-century-200` logged, committed not pushed, `logs/2026-12-16_annual-citation-rules.md`)
+- [ ] Nothing due; weekly check runs itself Mondays (latest manual 2026-11-20: 484 citations, h 13, i10 15, nothing fired; five papers still carry stale histograms (Scholar chart soft block; see `logs/2026-11-20_scholar-refresh.md`); checked 2026-12-02 on the 11-30 snapshot: every cited paper has a histogram within 1-4 of its total, so recovered; 11-30 refresh 489 citations, h 13, i10 15, pushed 12-02; 12-07 refresh 497 citations, h 13, i10 15, nothing fired, pushed 12-07; 12-08 manual refresh 500 citations, h 13, i10 15, `citations-century` Gold fired, pushed 12-08, news line `citations-500` added, `logs/2026-12-08_scholar-refresh-500.md`; 12-14 weekly 504, nothing fired; 12-16 manual refresh 505, 2026 year count 201, nothing fired; per-year citation rules added and `year-century-200` logged, both on GitHub, `logs/2026-12-16_annual-citation-rules.md`; 12-21 weekly 512, nothing fired, pushed 12-22)
 - [x] Project hex stickers on the Projects page link like their titles (2026-11-10)
 - [x] 2026-11-28 added liu_2026_association (PNAS Nexus, in press, CV #29, 2/2 tie, sticker and JIF done, pushed, CI green; `logs/2026-11-28_liu-pnas-nexus.md`
 - [x] 2026-12-02 anatomogramdata blurb on the Projects page now leads with why it exists (pushed, CI green; `logs/2026-12-02_scholar-refresh-anatomogram.md`)
