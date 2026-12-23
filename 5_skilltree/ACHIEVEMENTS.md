@@ -201,7 +201,8 @@ marked x7). When one per-paper rule fires for three or more papers in the same r
 tier in the group. A rule without a `batch:` block never collapses (`paper-cited`, `paper-lineage` and `necromancy`
 have one). Guardrails: a paper tagged `mortality` (`BATCH_SOLO`), or one whose `by_tag` wording applied, always keeps
 its own card, so a shared joke can never land on it; and a firing whose individual key is already in the ledger stays
-individual, so `--replay` neither re-collapses history nor duplicates it. Forward only: the three Founder cards of
+individual, and a paper already listed in a ledger batch never fires again on its own for that rule and date, so
+`--replay` neither re-collapses nor re-splits history, whatever the rules say today. Forward only: the three Founder cards of
 2026-09-20 stay three cards. Surfaces: the page prints (xN) and lists the papers, each linking to its hex; the
 homepage card prints (xN) and counts the total by papers; `build_tree.R` unpacks a batch so every paper in it gets its
 own numeral and a panel row linking to the shared card. Write batch wording that could sit over any of the papers.

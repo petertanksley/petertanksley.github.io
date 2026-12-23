@@ -313,7 +313,7 @@
     body:
       - >-
         {n} of your papers each crossed a citation line in the same refresh. The system is not going to read all of
-        that out one at a time, and neither would you. The list is below.
+        that out one at a time, and neither would you.
       - >-
         {n} papers, {n} milestones, one refresh. Either the field had a productive week or Google Scholar finally got
         around to indexing something. The record does not say which.

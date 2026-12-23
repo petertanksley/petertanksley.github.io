@@ -165,7 +165,12 @@ annual <- function(r, old, new, old_date, new_date) {
 # can neither re-collapse history nor duplicate it. Earned cards stay as they were written.
 WORDS <- c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
 oxford <- function(v) if (length(v) < 3) paste(v, collapse = " and ") else paste0(paste(head(v, -1), collapse = ", "), ", and ", tail(v, 1))
-collapse_batches <- function(fired, have, new_date) {
+# ...and the other direction: a paper already listed in a ledger batch for this rule and date never fires again on its
+# own, even if today's rules would no longer batch it (it gained a tag, a rung moved, BATCH_MIN changed). `members` is
+# batch_members() of the ledger: "<rule>|<date>|<article>".
+batch_members <- function(ledger) unlist(map(keep(ledger, ~ !is.null(.x$papers)), function(e) paste(e$id, e$date, map_chr(e$papers, "article"), sep = "|")))
+collapse_batches <- function(fired, have, new_date, members = character()) {
+  fired <- discard(fired, ~ !is.null(.x$.base) && !is.null(.x$article) && paste(.x$.base, new_date, .x$article, sep = "|") %in% members)
   base <- map_chr(fired, ~ .x$.base %||% NA_character_)
   ok   <- !is.na(base) & map_lgl(fired, ~ !is.null(.x$.batch) && !isTRUE(.x$.tagged) && !.x$key %in% have)
   gone <- rep(FALSE, length(fired))
@@ -191,7 +196,7 @@ collapse_batches <- function(fired, have, new_date) {
   fired[!gone]
 }
 
-fire <- function(old_file, new_file, quiet = FALSE, have = character()) {
+fire <- function(old_file, new_file, quiet = FALSE, have = character(), members = character()) {
   old <- read_json(old_file); new <- read_json(new_file)
   old_date <- date_of(old_file); new_date <- date_of(new_file)
   fired <- list()
@@ -243,7 +248,7 @@ fire <- function(old_file, new_file, quiet = FALSE, have = character()) {
   # suppresses (2026-10-11): a milestone that fires silences the step joke for the same tick (one card per event)
   drop  <- unlist(map(fired, "suppresses"))
   fired <- map(discard(fired, ~ .x$id %in% drop), ~ { .x$suppresses <- NULL; .x })
-  fired <- map(collapse_batches(fired, have, new_date), ~ .x[!str_starts(names(.x), fixed("."))])
+  fired <- map(collapse_batches(fired, have, new_date, members), ~ .x[!str_starts(names(.x), fixed("."))])
   if (!quiet) for (a in fired) {
     if (is.null(a$count)) cat(sprintf("\n[%s] %s: %s -> %s\nNew achievement! %s\n%s\n%s\n", a$id, a$metric, format(a$old), format(a$new), a$title, a$body, a$reward))
     else cat(sprintf("\n[%s] %s: %d papers\nNew achievement! %s (x%d)\n%s\n%s\n%s\n", a$id, a$metric, a$count, a$title, a$count, a$body,
@@ -307,7 +312,7 @@ if (do_replay) {
   ledger <- list(); kept <- 0L; added <- 0L; used <- character()
   for (k in seq_len(max(0, length(files) - 1)) + 1) {
     d <- date_of(files[k])
-    f <- fire(files[k - 1], files[k], quiet = TRUE, have = names(by_key))
+    f <- fire(files[k - 1], files[k], quiet = TRUE, have = names(by_key), members = batch_members(old_ledger))
     is_old <- map_lgl(f, ~ !is.null(by_key[[.x$key]]))
     f <- map2(f, is_old, ~ if (.y) by_key[[.x$key]] else .x)               # earned already: keep as written
     used <- c(used, map_chr(f, "key"))
@@ -343,7 +348,7 @@ keys <- map_chr(ledger, ~ .x$key %||% paste(.x$id, .x$date, sep = "-"))
 fired <- list()
 if (length(files) >= 2) {
   cat(sprintf("comparing %s -> %s\n", date_of(files[length(files) - 1]), date_of(files[length(files)])))
-  fired <- fire(files[length(files) - 1], files[length(files)], have = keys)
+  fired <- fire(files[length(files) - 1], files[length(files)], have = keys, members = batch_members(ledger))
   cat(sprintf("\n%d card%s fired\n", length(fired), if (length(fired) == 1) "" else "s"))
 }
 pending <- keep(manual, ~ !.x$key %in% keys)
