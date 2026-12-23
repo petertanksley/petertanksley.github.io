@@ -67,7 +67,8 @@ dig  <- function(x, path) { for (k in str_split_1(path, fixed("."))) { x <- x[[k
 fill <- function(tpl, o, n, a = NULL, extra = NULL) {
   vals <- c("{old}" = format(o), "{new}" = format(n), "{delta}" = format(n - o), "{times}" = if (n == 1) "once" else paste(format(n), "times"),
             "{s}" = if (n == 1) "" else "s")                                 # a plural
-  if (!is.null(a)) vals <- c(vals, "{paper}" = a$title, "{venue}" = a$venue %||% "", "{year}" = format(a$year))
+  if (!is.null(a)) vals <- c(vals, "{paper}" = a$title, "{venue}" = a$venue %||% "", "{year}" = format(a$year),
+                             "{status}" = switch(a$status %||% "published", in_press = "in press", preprint = "a preprint", "published"))
   if (length(extra)) vals <- c(vals, set_names(unlist(extra), paste0("{", names(extra), "}")))   # {silent}; manual {what} {where} {note}
   str_replace_all(str_squish(tpl), fixed(vals))
 }
@@ -232,6 +233,8 @@ fire <- function(old_file, new_file, quiet = FALSE, have = character(), members 
   age_ok <- function(r, date) is.null(r$min_age) || is.null(r$paper) || (as.integer(substr(date, 1, 4)) - r$paper$year) >= r$min_age
   for (r in flatten(map(rules, ~ if (identical(.x$trigger, "venue_repeat")) venue_rules(.x, old, new) else list(.x)))) {
     if (!age_ok(r, new_date)) next
+    # `when: {status: [...]}` (2026-12-23): a per-paper rule that only looks at papers whose status in articles.yml is listed
+    if (!is.null(r$when$status) && !(!is.null(r$paper) && (r$paper$status %||% "published") %in% unlist(r$when$status))) next
     if (!is.null(r$from) && new_date < format(r$from)) next     # `from:` a rule adopted on a date never fires on earlier snapshots, even on --replay
     ann <- NULL                                                 # annual triggers compute their own o, n, key and fill-ins
     if (r$trigger %in% c("year_beat", "year_first")) { ann <- annual(r, old, new, old_date, new_date); if (is.null(ann)) next; o <- ann$o; n <- ann$n
@@ -265,7 +268,7 @@ fire <- function(old_file, new_file, quiet = FALSE, have = character(), members 
       venue_repeat = TRUE, burst = TRUE,                       # venue_rules() / the burst block already decided
       stop("unknown trigger '", r$trigger, "' in rule ", r$id))
     if (!hit) next
-    key <- if (is.null(ann)) paste(r$id, new_date, sep = "-") else ann$key     # annual keys are stable: rule + year or rung
+    key <- if (!is.null(ann)) ann$key else if (isTRUE(r$once)) r$id else paste(r$id, new_date, sep = "-")   # annual / venue keys are stable; `once: true` = one card per paper, ever
     rw <- reward_of(r, o, n, key, extra)
     num <- function(x) if (x == round(x)) as.integer(x) else x          # whole counts print as 12, not 12.0
     a <- list(key = key, id = r$id, date = new_date, since = old_date, metric = r$metric,
@@ -350,6 +353,7 @@ if (do_replay) {
   for (k in seq_len(max(0, length(files) - 1)) + 1) {
     d <- date_of(files[k])
     f <- fire(files[k - 1], files[k], quiet = TRUE, have = names(by_key), members = batch_members(old_ledger))
+    f <- discard(f, ~ .x$key %in% used)      # a dateless key (`once`, journal rungs) that fires again after Scholar jitter is still one card
     is_old <- map_lgl(f, ~ !is.null(by_key[[.x$key]]))
     f <- map2(f, is_old, ~ if (.y) by_key[[.x$key]] else .x)               # earned already: keep as written
     used <- c(used, map_chr(f, "key"))

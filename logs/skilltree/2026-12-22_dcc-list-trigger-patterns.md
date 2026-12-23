@@ -6,7 +6,7 @@ mines it for **mechanics we lack**. No wording is taken from it: the titles and 
 anything built from this list gets written fresh in the site's voice. Book analogues are named by title only.
 
 Status 2026-12-23: Peter likes all eight. Built: 1 (batch cards) and 2 (burst, with a peak guard in place of the
-histogram guard proposed below). Next: 3. See `2026-12-23_batch-cards.md` and `2026-12-23_journals-and-burst.md`.
+histogram guard proposed below), and 3 (cited while in press). Remaining: 4 to 8. See `2026-12-23_batch-cards.md` and `2026-12-23_journals-and-burst.md`.
 
 Frequency figures come from the 19 snapshots on file (2026-09-18 to 12-21, 18 consecutive pairs).
 

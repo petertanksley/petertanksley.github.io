@@ -40,6 +40,9 @@
 #                      data/achievements_manual.yml ({what} {where} {note} {year}); --log renders new events
 #   suppresses  [rule ids]: when this rule fires, those rules' firings in the same snapshot pair are dropped; on a
 #            per-paper rule it silences the named per-paper rules for the same paper only
+#   when     {status: [in_press, preprint]}: a per-paper rule that only looks at papers with one of these statuses in
+#            articles.yml; {status} fills as "in press" / "a preprint" (2026-12-23)
+#   once     true: the ledger key carries no date (<rule>-<article>), so the card can be earned once per paper, ever
 #   from     YYYY-MM-DD: the rule ignores every snapshot dated before this, so --replay cannot backfill it (2026-12-23)
 #   forward_only  true: never fires when the old snapshot lacked the metric (per-event rules; Peter, 2026-10-03)
 #   by_tag   {<tag>: {title, body, reward}}: overrides used when the paper carries that tag in articles.yml `tags`
@@ -328,6 +331,35 @@
       - >-
         {n} of your papers reached a new rung at the same time. They did not coordinate. Papers never do; that is
         what coauthors are for.
+
+# Peter, 2026-12-23: Ahead of schedule. A paper picks up its first citation while still in press or a preprint. Once per
+# paper, flat Silver. It replaces the first-citation card for that paper in the same refresh (one card per event). The
+# jokes are about publishing being slow, so they sit safely over any paper; no by_tag needed.
+- id: early-cite
+  metric: articles.*.scholar
+  trigger: threshold
+  at: 1
+  when: {status: [in_press, preprint]}
+  once: true
+  from: 2026-12-23
+  suppresses: [paper-cited]
+  title:
+    - "Ahead of Schedule."
+    - "The Journal Is Still Typesetting."
+    - "Cited Before the Page Numbers."
+  body:
+    - >-
+      Your {year} paper in {venue} is still {status}, and it has already been cited. Someone could not wait for the
+      page numbers.
+    - >-
+      Cited {times}, and the paper is not technically out yet: your {year} {venue} paper is still {status}. Their
+      reference will need correcting later. That is their problem.
+    - >-
+      Somebody has cited your {year} paper in {venue} while it is still {status}. It has not finished being published
+      and it is already reference 34 in someone else's manuscript.
+  reward:
+    type: Advance Copy Box
+    tier: Silver
 
 # Peter, 2026-12-23: Burst. One paper picks up four or more citations in a week (once in the first 18 snapshot pairs).
 # A small perk, flat Bronze. Mortality papers take plainer wording: nothing about popularity on a paper about deaths.

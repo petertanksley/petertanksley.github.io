@@ -33,3 +33,16 @@ dry run of the fetcher: 29 articles, 19 reviews, 23 journals.
 ## Open
 
 All wording (batch, journal, burst) is Bob's draft. Peter has not reviewed it.
+
+## Later the same day: cited while in press (pick-list item 3)
+
+- `early-cite`: first citation while `articles.yml` lists the paper as `in_press` or `preprint`. Flat Silver Advance
+  Copy Box, once per paper, replaces the first-citation card for that paper in the same refresh.
+- New rule fields: `when: {status: [...]}`, `once: true` (dateless key), plus `{status}` as a fill-in.
+- Found while testing: on `--replay`, a dateless key that fired twice (count 1, then 0, then 1 again) was written
+  twice. Replay now skips a key already used earlier in the run. This also covers the journal-repeat keys.
+- Verified on a synthetic chain: in-press lead paper 0 to 1 gave the Silver and no Bronze; in-press paper with no
+  Scholar row going to 2 gave the Silver; an already-cited preprint, nothing; published papers, the usual cards; a
+  drop to 0 and return to 1, no second card under `--log` or `--replay`. The batch and journal/burst suites re-run
+  clean. `--replay` over the 19 real snapshots: ledger identical.
+- Wording is Bob's draft, unreviewed, like the rest of today's.

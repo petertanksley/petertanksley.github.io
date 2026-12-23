@@ -88,6 +88,7 @@ is the one way to rewrite history from today's rules.
 | `ladder` on `career.venues` 25 / 30 / 40 / 50, distinct journals (2026-12-23) | crossing a count | Bronze, Silver, Gold, Platinum; Masthead Box |
 | `venue_repeat`: the 2nd / 3rd / 5th paper in one journal (2026-12-23) | doing X again | Bronze, Silver, Gold; Repeat Customer Box |
 | `burst`: one paper gains 4+ citations in a week (2026-12-23) | several at one stroke | Bronze, flat; Momentum Box |
+| `threshold` at 1 on a paper still in press or a preprint (`early-cite`, 2026-12-23) | finishing before it was assigned | Silver, flat; Advance Copy Box |
 | Celestial | never | nothing (tenure was the one; cut 2026-10-11, not on the tenure track) |
 
 Peter, 2026-09-19: "attainable, not rock-star." With 30 papers (7 at zero, 8 at one to nine, 15 at ten to
@@ -213,6 +214,15 @@ and bursts in one refresh gets the rung card only. `from: 2026-12-23` keeps `--r
 weeks before the rule existed (one would have fired, 2026-10-11). The pick-list said the histogram would guard this;
 it cannot, because a Scholar merge moves the histogram too, so the peak guard replaced it. Mortality papers take
 plainer wording through `by_tag`.
+
+**Ahead of schedule** (Peter, 2026-12-23; item 3 of the pick-list). `early-cite`: a paper's first citation arrives
+while `articles.yml` still lists it as `in_press` or `preprint`. Three small rule fields make it work: `when: {status:
+[...]}` restricts a per-paper rule by status (read from `articles.yml`, like year and venue; `{status}` fills as "in
+press" / "a preprint"), `once: true` drops the date from the key so the card is earned once per paper however Scholar
+wobbles, and `from:` keeps `--replay` from backfilling it. It suppresses `paper-cited` for the same paper, so a
+lead-author paper gets this Silver in place of its first-citation Bronze, not both. The two preprints were already
+cited when the rule was adopted and stay silent; the two in-press papers have no Scholar row yet and can earn it.
+`--replay` now also drops a second firing of a key already used earlier in the same run.
 
 **Batch cards** (Peter, 2026-12-23; from the full wiki list, where seven of one achievement arrive as a single card
 marked x7). When one per-paper rule fires for three or more papers in the same refresh (`BATCH_MIN` in

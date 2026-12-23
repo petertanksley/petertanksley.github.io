@@ -32,7 +32,8 @@ sync: github
   (`logs/2026-12-22_achievement-borrowed-line.md`). DCC list mined: pick-list awaiting Peter in
   `logs/skilltree/2026-12-22_dcc-list-trigger-patterns.md`. Item 1 built 2026-12-23 (batch (xN) cards,
   `logs/skilltree/2026-12-23_batch-cards.md`); then journal rules and burst
-  (`logs/skilltree/2026-12-23_journals-and-burst.md`). Peter likes all eight; next is cited-while-in-press. Batch,
+  (`logs/skilltree/2026-12-23_journals-and-burst.md`). Cited-while-in-press built too. Peter likes all eight; remaining are overtake, full set,
+  achievements-about-achievements, punch card, and named-item rewards. Batch,
   journal, and burst wording is Bob's draft, not yet reviewed by Peter.
 - Scholar refresh is automatic: laptop launchd job, Mondays 08:30, refreshes + notifies, never commits (CLAUDE.md
   "Weekly check"). When it notifies: review, then commit + push the snapshot, `scholar.json`, ledger, `tree.json`.
