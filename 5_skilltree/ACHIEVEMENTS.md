@@ -193,6 +193,19 @@ Titles are the joke, as in the books ("Patient Zero.", "Please Stop Refreshing G
 the feat and never the bare fact; the body carries the fact (Peter, 2026-09-20). The paper is named by the `paper`
 field, printed as a byline on the page and card but not in the panel, which is already the paper.
 
+**Batch cards** (Peter, 2026-12-23; from the full wiki list, where seven of one achievement arrive as a single card
+marked x7). When one per-paper rule fires for three or more papers in the same refresh (`BATCH_MIN` in
+`check_achievements.R`), the checker writes ONE ledger entry instead of N: key `<rule>-<date>`, `count`, and `papers`
+(one row per paper with its own tier, box, old and new values). The wording comes from the rule's `batch:` block
+(`{n}` = how many; variants allowed), the Reward line is assembled from the papers' boxes, and the card takes the best
+tier in the group. A rule without a `batch:` block never collapses (`paper-cited`, `paper-lineage` and `necromancy`
+have one). Guardrails: a paper tagged `mortality` (`BATCH_SOLO`), or one whose `by_tag` wording applied, always keeps
+its own card, so a shared joke can never land on it; and a firing whose individual key is already in the ledger stays
+individual, so `--replay` neither re-collapses history nor duplicates it. Forward only: the three Founder cards of
+2026-09-20 stay three cards. Surfaces: the page prints (xN) and lists the papers, each linking to its hex; the
+homepage card prints (xN) and counts the total by papers; `build_tree.R` unpacks a batch so every paper in it gets its
+own numeral and a panel row linking to the shared card. Write batch wording that could sit over any of the papers.
+
 **Variation** (Peter, 2026-09-20: "vary the language up so the same achievement doesn't have identical text").
 `title`, `body` and a joke `reward` may each be a list of variants; the checker picks one per firing with a
 hash of the achievement key (rule + paper + snapshot date), so the same feat reads differently across papers and

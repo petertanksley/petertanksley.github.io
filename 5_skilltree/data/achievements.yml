@@ -36,6 +36,11 @@
 #   suppresses  [rule ids]: when this rule fires, those rules' firings in the same snapshot pair are dropped
 #   forward_only  true: never fires when the old snapshot lacked the metric (per-event rules; Peter, 2026-10-03)
 #   by_tag   {<tag>: {title, body, reward}}: overrides used when the paper carries that tag in articles.yml `tags`
+#   batch    (2026-12-23, per-paper rules only) {title, body}: when the rule fires for 3 or more papers in one refresh
+#            (BATCH_MIN in check_achievements.R) they collapse into ONE card marked (xN) that lists the papers, each
+#            with its own tier; this block is that card's wording ({n} = how many; variants allowed). The Reward line
+#            is assembled from the papers' boxes. No block, no collapsing. A paper whose by_tag wording applied is
+#            never folded in: it keeps its own card. Write batch wording that could sit over ANY of the papers.
 #   A metric of the form articles.*.scholar expands to one rule per paper in articles.yml (ledger id
 #   <rule>-<article id>); {paper} {venue} {year} fill from the paper, {times} is "once" or "{new} times".
 #   {s}      "" when {new} is 1, else "s"
@@ -300,6 +305,21 @@
       - {at: 25, tier: Gold}
       - {at: 50, tier: Platinum}
       - {at: 100, tier: Legendary}
+  batch:
+    title:
+      - "Cited in Bulk."
+      - "A Busy Week for the Reference Lists."
+      - "Several of You at Once."
+    body:
+      - >-
+        {n} of your papers each crossed a citation line in the same refresh. The system is not going to read all of
+        that out one at a time, and neither would you. The list is below.
+      - >-
+        {n} papers, {n} milestones, one refresh. Either the field had a productive week or Google Scholar finally got
+        around to indexing something. The record does not say which.
+      - >-
+        {n} of your papers reached a new rung at the same time. They did not coordinate. Papers never do; that is
+        what coauthors are for.
 
 # Peter, 2026-09-20: an achievement for starting a lineage. articles.<id>.lineage (written by fetch_scholar.R from
 # articles.yml) is the number of papers downstream of a paper that itself builds on none of Peter's earlier work;
@@ -328,6 +348,17 @@
       - {at: 3, tier: Gold}
       - {at: 5, tier: Platinum}
       - {at: 10, tier: Legendary}
+  batch:
+    title:
+      - "Family Reunion."
+      - "Roots, Plural."
+    body:
+      - >-
+        {n} of your papers gained descendants in the same refresh. That is what happens when one new paper builds on
+        several old ones: everybody upstream gets the credit, and nobody upstream did any of the work.
+      - >-
+        {n} of your older papers each had later work traced back to them at once. The tree filled in sideways. It
+        does that when you finally get around to citing yourself properly.
   # Peter, 2026-10-04: no "Patient Zero", blame or fault on a paper about people who died. The sass stays on the
   # job and the paper; the variants above stay for everything else.
   by_tag:
@@ -377,6 +408,17 @@
   reward:
     type: Phylactery Box
     tier: Gold
+  # mortality-tagged papers never join a batch (they keep the by_tag card below), so this wording only ever sits over the rest
+  batch:
+    title:
+      - "The Back Catalogue Stirs."
+      - "Several Things Woke Up."
+    body:
+      - >-
+        {n} of your papers that had gone at least a year without a citation were cited again in the same refresh.
+        Someone is working through the back catalogue. It is probably a student with a literature review due.
+      - >-
+        {n} dormant papers, all cited again at once. One revival is luck. {n} is somebody's dissertation chapter.
   by_tag:
     mortality:
       title:

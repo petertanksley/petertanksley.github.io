@@ -9,7 +9,7 @@ deadline: null
 target: null
 effort_remaining: monitoring (weekly auto-check to review/push; annual JCR refresh each June/July; news/pubs as they happen)
 weekly_commitment: 1h
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 repo: https://github.com/petertanksley/petertanksley.github.io
 blockers: null
 blocking_others: null
@@ -30,7 +30,8 @@ sync: github
   Open: should small perks headline the homepage card (`featured: false`)? Still `git fetch` first (see Notes).
   Also 12-22: the one book-verbatim achievement line rewritten, ledger entry hand-fixed
   (`logs/2026-12-22_achievement-borrowed-line.md`). DCC list mined: pick-list awaiting Peter in
-  `logs/skilltree/2026-12-22_dcc-list-trigger-patterns.md` (nothing built).
+  `logs/skilltree/2026-12-22_dcc-list-trigger-patterns.md`. Item 1 built 2026-12-23 (batch (xN) cards,
+  `logs/skilltree/2026-12-23_batch-cards.md`); Peter likes all eight, next up are burst and cited-while-in-press.
 - Scholar refresh is automatic: laptop launchd job, Mondays 08:30, refreshes + notifies, never commits (CLAUDE.md
   "Weekly check"). When it notifies: review, then commit + push the snapshot, `scholar.json`, ledger, `tree.json`.
 - Publications change in `5_skilltree/data/articles.yml`, never in the CV: edit → rate in the Shiny app if new →

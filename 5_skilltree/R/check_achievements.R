@@ -25,6 +25,8 @@
 # (Peter, 2026-09-27): once in the ledger they are never re-rendered, so a wording edit, a new variant (which shifts the
 # hash pick) or a moved rung applies only to achievements earned afterwards. --replay backfills keys the ledger lacks
 # (e.g. a rule added after the snapshots) and keeps everything else as written; --fresh is the one way to rewrite.
+# Batch cards (2026-12-23): BATCH_MIN or more papers firing one per-paper rule in one snapshot pair become a single
+# entry with `count` and `papers`; see collapse_batches() below.
 # Register and tier logic: 5_skilltree/ACHIEVEMENTS.md. Exit 0 always; with < 2 snapshots it says so.
 
 suppressPackageStartupMessages({ library(here); library(yaml); library(jsonlite); library(purrr); library(stringr) })
@@ -37,6 +39,8 @@ RULES     <- here("5_skilltree", "data", "achievements.yml")
 LEDGER    <- if (any(j <- args == "--ledger")) args[which(j)[1] + 1] else here("5_skilltree", "data", "achievements_log.yml")
 MANUAL    <- if (any(k <- args == "--manual")) args[which(k)[1] + 1] else here("5_skilltree", "data", "achievements_manual.yml")
 TIERS     <- c("Bronze", "Silver", "Gold", "Platinum", "Legendary", "Celestial")
+BATCH_SOLO <- "mortality"   # papers carrying one of these tags never join a batch card: they always keep a card of their own
+BATCH_MIN <- 3L   # (Peter, 2026-12-23) this many papers firing one rule in one refresh collapse into a single (xN) card
 
 rules <- read_yaml(RULES)
 arts  <- read_yaml(here("5_skilltree", "data", "articles.yml")); arts <- set_names(arts, map_chr(arts, "id"))
@@ -48,7 +52,7 @@ dominant <- function(a) { ar <- unlist(a$areas[names(AREA_NAMES)]); if (!length(
 expand <- function(r) {
   if (is.null(r$metric) || !str_detect(r$metric, fixed("articles.*."))) return(list(r))
   map(arts, function(a) { e <- r; e$metric <- str_replace(r$metric, fixed("articles.*."), paste0("articles.", a$id, "."))
-    e$id <- paste(r$id, a$id, sep = "-"); e$paper <- a; e })
+    e$id <- paste(r$id, a$id, sep = "-"); e$base <- r$id; e$paper <- a; e })
 }
 rules <- flatten(map(rules, expand))
 manual_rules <- keep(rules, ~ identical(.x$trigger, "manual")); manual_rules <- set_names(manual_rules, map_chr(manual_rules, "id"))
@@ -94,7 +98,7 @@ reward_of <- function(r, o, n, key, extra = NULL) {
 tagged <- function(r) {
   if (is.null(r$by_tag) || is.null(r$paper)) return(r)
   hit <- intersect(names(r$by_tag), unlist(r$paper$tags)); if (!length(hit)) return(r)
-  ov <- r$by_tag[[hit[1]]]; for (f in names(ov)) r[[f]] <- ov[[f]]; r
+  ov <- r$by_tag[[hit[1]]]; for (f in names(ov)) r[[f]] <- ov[[f]]; r$tag_hit <- TRUE; r
 }
 # Necromancy (2026-10-03). A paper is dormant at the old snapshot when it is at least `min_age` calendar years old
 # then and has zero citations in each of the last `dormant_years` complete calendar years AND so far in the current
@@ -151,7 +155,43 @@ annual <- function(r, old, new, old_date, new_date) {
 }
 
 # everything that fires between two snapshots, rendered; `quiet` suppresses the per-achievement printout (replay)
-fire <- function(old_file, new_file, quiet = FALSE) {
+
+# Batch cards (Peter, 2026-12-23; the books hand out seven of one achievement as a single card marked x7). When one
+# per-paper rule fires for BATCH_MIN or more papers in the same snapshot pair, the firings collapse into ONE ledger
+# entry: key <rule>-<date>, `count`, `papers` (one row per paper with its own tier and box), wording from the rule's
+# `batch:` block ({n} = how many), a combined Reward line, and the best tier in the group. Three things stay out:
+# a rule with no `batch:` block; a paper whose by_tag wording applied or that carries a BATCH_SOLO tag (a shared joke
+# must never land on a mortality paper, so it always keeps its own card); and a firing whose individual key is already in the ledger (`have`), so --replay
+# can neither re-collapse history nor duplicate it. Earned cards stay as they were written.
+WORDS <- c("one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+oxford <- function(v) if (length(v) < 3) paste(v, collapse = " and ") else paste0(paste(head(v, -1), collapse = ", "), ", and ", tail(v, 1))
+collapse_batches <- function(fired, have, new_date) {
+  base <- map_chr(fired, ~ .x$.base %||% NA_character_)
+  ok   <- !is.na(base) & map_lgl(fired, ~ !is.null(.x$.batch) && !isTRUE(.x$.tagged) && !.x$key %in% have)
+  gone <- rep(FALSE, length(fired))
+  for (b in unique(base[ok])) {
+    i <- which(ok & base == b); n <- length(i); if (n < BATCH_MIN) next
+    g <- fired[i]; bt <- g[[1]]$.batch; key <- paste(b, new_date, sep = "-")
+    g <- g[order(map_int(g, "rank"), map_dbl(g, ~ as.numeric(.x$new)), decreasing = TRUE)]       # best tier first, then the bigger number
+    txt <- function(v, salt) str_replace_all(str_squish(pick(v, key, salt)), fixed(c("{n}" = format(n))))
+    tiers <- map_chr(g, ~ .x$tier %||% NA_character_)
+    reward <- if (anyNA(tiers)) { if (is.null(bt$reward)) g[[1]]$reward else { r <- txt(bt$reward, "reward"); if (str_starts(r, "Reward:")) r else paste("Reward:", r) }
+    } else {
+      lab <- paste(tiers, map_chr(g, "box")); u <- unique(lab)                                     # already in tier order
+      parts <- map_chr(u, function(l) { k <- sum(lab == l)
+        if (k == 1) paste(if (grepl("^[AEIOU]", l)) "an" else "a", l) else paste(if (k <= length(WORDS)) WORDS[k] else k, str_replace(l, "Box$", "Boxes")) })
+      sprintf("Reward: You've received %s!", oxford(parts)) }
+    e <- list(key = key, id = b, date = new_date, since = g[[1]]$since, metric = g[[1]]$.metric, count = n,
+              title = txt(bt$title, "title"), body = txt(bt$body %||% "", "body"), reward = reward,
+              papers = map(g, ~ compact(list(article = .x$article, title = .x$paper, tier = .x$tier, box = .x$box, old = .x$old, new = .x$new))))
+    if (!anyNA(tiers)) e$tier <- TIERS[max(match(tiers, TIERS))]
+    e$rank <- max(map_int(g, "rank")); e$featured <- any(map_lgl(g, ~ isTRUE(.x$featured)))
+    fired[[i[1]]] <- e; gone[i[-1]] <- TRUE
+  }
+  fired[!gone]
+}
+
+fire <- function(old_file, new_file, quiet = FALSE, have = character()) {
   old <- read_json(old_file); new <- read_json(new_file)
   old_date <- date_of(old_file); new_date <- date_of(new_file)
   fired <- list()
@@ -197,12 +237,18 @@ fire <- function(old_file, new_file, quiet = FALSE) {
     a$rank     <- if (is.na(rw$tier)) 0L else match(rw$tier, TIERS)                # sorts the page within a date; 0 = joke reward
     a$featured <- is.null(r$paper) || !isFALSE(r$paper$featured)                  # the homepage card skips unfeatured papers (CLAUDE.md)
     a$suppresses <- r$suppresses                                                  # dropped below, never written
+    a$.base <- r$base; a$.batch <- r$batch; a$.tagged <- isTRUE(r$tag_hit) || any(unlist(r$paper$tags) %in% BATCH_SOLO); a$.metric <- sub(paste0(".", r$paper$id %||% "", "."), ".*.", r$metric %||% "", fixed = TRUE)   # for collapse_batches(), never written
     fired[[length(fired) + 1]] <- a
   }
   # suppresses (2026-10-11): a milestone that fires silences the step joke for the same tick (one card per event)
   drop  <- unlist(map(fired, "suppresses"))
   fired <- map(discard(fired, ~ .x$id %in% drop), ~ { .x$suppresses <- NULL; .x })
-  if (!quiet) for (a in fired) cat(sprintf("\n[%s] %s: %s -> %s\nNew achievement! %s\n%s\n%s\n", a$id, a$metric, format(a$old), format(a$new), a$title, a$body, a$reward))
+  fired <- map(collapse_batches(fired, have, new_date), ~ .x[!str_starts(names(.x), fixed("."))])
+  if (!quiet) for (a in fired) {
+    if (is.null(a$count)) cat(sprintf("\n[%s] %s: %s -> %s\nNew achievement! %s\n%s\n%s\n", a$id, a$metric, format(a$old), format(a$new), a$title, a$body, a$reward))
+    else cat(sprintf("\n[%s] %s: %d papers\nNew achievement! %s (x%d)\n%s\n%s\n%s\n", a$id, a$metric, a$count, a$title, a$count, a$body,
+                     paste(map_chr(a$papers, ~ sprintf("  - %s: %s -> %s%s", .x$article, format(.x$old), format(.x$new), if (is.null(.x$tier)) "" else paste0(" (", .x$tier, " ", .x$box, ")"))), collapse = "\n"), a$reward))
+  }
   fired
 }
 write_ledger <- function(ledger) {
@@ -261,7 +307,7 @@ if (do_replay) {
   ledger <- list(); kept <- 0L; added <- 0L; used <- character()
   for (k in seq_len(max(0, length(files) - 1)) + 1) {
     d <- date_of(files[k])
-    f <- fire(files[k - 1], files[k], quiet = TRUE)
+    f <- fire(files[k - 1], files[k], quiet = TRUE, have = names(by_key))
     is_old <- map_lgl(f, ~ !is.null(by_key[[.x$key]]))
     f <- map2(f, is_old, ~ if (.y) by_key[[.x$key]] else .x)               # earned already: keep as written
     used <- c(used, map_chr(f, "key"))
@@ -290,16 +336,16 @@ if (do_replay) {
   quit(save = "no", status = 0)
 }
 
-fired <- list()
-if (length(files) >= 2) {
-  cat(sprintf("comparing %s -> %s\n", date_of(files[length(files) - 1]), date_of(files[length(files)])))
-  fired <- fire(files[length(files) - 1], files[length(files)])
-  cat(sprintf("\n%d rule%s fired\n", length(fired), if (length(fired) == 1) "" else "s"))
-}
-
 ledger <- if (file.exists(LEDGER)) read_yaml(LEDGER) else list()
 if (is.null(ledger)) ledger <- list()
 keys <- map_chr(ledger, ~ .x$key %||% paste(.x$id, .x$date, sep = "-"))
+
+fired <- list()
+if (length(files) >= 2) {
+  cat(sprintf("comparing %s -> %s\n", date_of(files[length(files) - 1]), date_of(files[length(files)])))
+  fired <- fire(files[length(files) - 1], files[length(files)], have = keys)
+  cat(sprintf("\n%d card%s fired\n", length(fired), if (length(fired) == 1) "" else "s"))
+}
 pending <- keep(manual, ~ !.x$key %in% keys)
 for (a in pending) cat(sprintf("\n[manual %s] %s\nNew achievement! %s\n%s\n%s\n", a$date, a$what, a$title, a$body, a$reward))
 cat(sprintf("%d manual event%s not yet in the ledger\n", length(pending), if (length(pending) == 1) "" else "s"))

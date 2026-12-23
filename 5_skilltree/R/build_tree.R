@@ -256,6 +256,11 @@ ach_pack <- function(entries) {
 # career-level entries (no `article`) are keyed by a sentinel, NOT "": R's `[[""]]` never matches a name, so the
 # origin's bucket came back NULL for the feature's first three months (caught 2026-09-27 by the first h-index entry)
 CAREER <- "__career__"
+# batch cards (2026-12-23): one ledger entry can cover several papers (`papers`, `count`). Each paper gets its own
+# numeral and panel row, carrying its own tier and box and linking to the shared card; the total counts papers.
+unbatch <- function(e) if (is.null(e$papers)) list(e) else map(e$papers, function(p) { x <- e; x$papers <- NULL
+  x$article <- p$article; x$tier <- p$tier; x$box <- p$box; x$title <- sprintf("%s (x%d)", e$title, length(e$papers)); x })
+ledger <- flatten(map(ledger, unbatch))
 ach_by_article <- split(ledger, map_chr(ledger, ~ .x$article %||% CAREER))
 # ---- citations (2026-10-04) -----------------------------------------------------------------
 # Google Scholar only (Peter, 2026-10-04): the per-paper count for the tooltip and the panel, and Scholar's per-year
