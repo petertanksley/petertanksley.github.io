@@ -57,3 +57,14 @@ All wording (batch, journal, burst) is Bob's draft. Peter has not reviewed it.
   both fired once, with the batch counted as four; a second `--log` added nothing; `--replay` kept both as written.
   Thresholds restored to 25 / 50 / 100 / 250. Real dry run: nothing fires. Real `--replay`: ledger identical.
 - Wording is Bob's draft, unreviewed.
+
+## Overtake (pick-list item 4)
+
+- `overtake` trigger: a paper becomes the most cited outright. Flat Gold Top Shelf Box, card on the new leader, key
+  `overtake-<article>` (once per paper, ever), `from: 2026-12-23`. A tie is not a lead.
+- First cut used `metric: articles.*.scholar`, which the checker expands per paper: a test fired 31 identical cards.
+  The metric is now the label `articles.leader`.
+- Verified on a synthetic chain: tie at the top, nothing; one ahead, the card; the old leader retaking it, its own one
+  card; the first paper leading again, no second card; a mortality paper taking the lead, the plain wording.
+  `--replay` stable. Real dry run: nothing. Real `--replay`: ledger identical. Earlier suites re-run clean.
+- Wording is Bob's draft, unreviewed.

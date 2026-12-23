@@ -39,6 +39,9 @@
 #            ledger    (2026-12-23) reads no snapshot: fires when the count of achievements in the ledger reaches a number
 #                      in `at` (a list). Counts as the site does (a batch card once per paper), leaves out its own
 #                      cards, key <id>-<count>; fills {rung}. Give it a joke or item reward, never a box
+#            overtake  (2026-12-23) fires when a paper becomes the most cited outright (strictly ahead of every other;
+#                      a tie is not a lead). Card on the new leader, key <id>-<article>: once per paper, ever. Fills
+#                      {pyear} {pvenue} (the paper it passed) and {behind} (that paper's count)
 #            manual    never fires from snapshots: the template for one `kind` of hand-logged event in
 #                      data/achievements_manual.yml ({what} {where} {note} {year}); --log renders new events
 #   suppresses  [rule ids]: when this rule fires, those rules' firings in the same snapshot pair are dropped; on a
@@ -367,6 +370,44 @@
   reward:
     type: Advance Copy Box
     tier: Silver
+
+# Peter, 2026-12-23: Overtake. A different paper becomes the most cited. Rare (the lead did not change once in the
+# first 18 snapshot pairs), so flat Gold. Be kind to the paper that was passed: it did nothing wrong. Mortality papers
+# take the plain wording.
+- id: overtake
+  metric: articles.leader      # a label only: NOT `articles.*.`, which would expand this into one rule per paper
+  trigger: overtake
+  from: 2026-12-23
+  title:
+    - "A New Number One."
+    - "Change at the Top."
+    - "Move Over."
+  body:
+    - >-
+      Your {year} paper in {venue} is now your most-cited paper, with {new} citations. It passed your {pyear} paper in
+      {pvenue}, which held the spot on {behind} and would like it noted that it is older and had less help.
+    - >-
+      With {new} citations, your {year} paper in {venue} has moved ahead of everything else you have written. The
+      {pyear} {pvenue} paper is behind it now, on {behind}. Nobody tells a paper when this happens. It finds out from the
+      profile page, like you did.
+    - >-
+      There is a new top line on your Scholar profile: the {year} paper in {venue}, on {new}. The {pyear} paper in
+      {pvenue} has moved down, on {behind}, and remains perfectly good.
+  reward:
+    type: Top Shelf Box
+    tier: Gold
+  by_tag:
+    mortality:
+      title:
+        - "Most Cited."
+        - "Top of the Profile."
+      body:
+        - >-
+          Your {year} paper in {venue} is now your most-cited paper, with {new} citations, ahead of your {pyear}
+          paper in {pvenue} on {behind}. The work that gets used is the work that was needed.
+        - >-
+          With {new} citations, your {year} paper in {venue} now sits at the top of your Scholar profile, above the
+          {pyear} paper in {pvenue}. It got there the slow way, one reference list at a time.
 
 # Peter, 2026-12-23: Burst. One paper picks up four or more citations in a week (once in the first 18 snapshot pairs).
 # A small perk, flat Bronze. Mortality papers take plainer wording: nothing about popularity on a paper about deaths.

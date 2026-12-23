@@ -89,6 +89,7 @@ is the one way to rewrite history from today's rules.
 | `venue_repeat`: the 2nd / 3rd / 5th paper in one journal (2026-12-23) | doing X again | Bronze, Silver, Gold; Repeat Customer Box |
 | `burst`: one paper gains 4+ citations in a week (2026-12-23) | several at one stroke | Bronze, flat; Momentum Box |
 | `threshold` at 1 on a paper still in press or a preprint (`early-cite`, 2026-12-23) | finishing before it was assigned | Silver, flat; Advance Copy Box |
+| `overtake`: a different paper becomes the most cited outright (2026-12-23) | beating something above your level | Gold, flat; Top Shelf Box |
 | `ledger`: the ledger itself reaches 25 / 50 / 100 / 250 entries (`meta-count`, 2026-12-23) | the system awarding itself | none: a named item |
 | Celestial | never | nothing (tenure was the one; cut 2026-10-11, not on the tenure track) |
 
@@ -233,6 +234,16 @@ career-level, so it sits on the character sheet. Its rewards are **named items**
 specific, slightly disappointing object ("You've received a ...") where the books hand over a souvenir hat. No code
 was needed for that, only wording; `h-index-up`, `i10-up` and `year-beat` each gained one item variant. Because a new
 variant shifts the hash pick, it changes which line future firings draw, never an earned one.
+
+**Overtake** (Peter, 2026-12-23; item 4 of the pick-list). Fires when a paper becomes the most cited outright: strictly
+ahead of every other paper in the new snapshot and not strictly ahead in the old one. A tie at the top is not a lead,
+so nothing fires until it breaks. The card rides on the new leader's hex and the key is `overtake-<article>`, no date:
+each paper can take the lead once, ever, so two papers trading places on Scholar jitter produce at most one card each.
+The lead did not change in any of the first 18 snapshot pairs (68 against 48 when adopted). The rule's `metric` is the
+label `articles.leader`, deliberately not `articles.*.`, which would expand it into one rule per paper (the first cut
+did exactly that and fired 31 cards in a test). Wording is kind to the paper that was passed, and `by_tag` gives a
+mortality paper plain wording. An unfeatured paper taking the lead cannot headline the homepage (`featured` comes from
+the paper).
 
 **Batch cards** (Peter, 2026-12-23; from the full wiki list, where seven of one achievement arrive as a single card
 marked x7). When one per-paper rule fires for three or more papers in the same refresh (`BATCH_MIN` in
