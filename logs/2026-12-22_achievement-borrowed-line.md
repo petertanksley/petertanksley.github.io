@@ -9,3 +9,7 @@
   line, so its reward was edited by hand to the new wording and `tree.json` rebuilt. Nothing else in the ledger changed.
 - Next, if Peter supplies the list: a table of trigger patterns we lack, each mapped to something a snapshot or the
   manual log can detect, for him to pick from before any rule is written.
+- Later the same night: Peter saved the page as a PDF. Filed (gitignored) at
+  `5_skilltree/refs/dcc_wiki_achievements_2026-12-22.pdf`; read in full; pick-list of mechanics we lack, with
+  sensors and firing rates from the 19 snapshots, in `logs/skilltree/2026-12-22_dcc-list-trigger-patterns.md`.
+  Nothing built. Recommended three: collapse repeats into one (xN) card, a per-paper burst, cited-while-in-press.
