@@ -70,8 +70,7 @@
   body: Your h-index is 13, meaning 13 of your papers have 13 or more citations each.
     Nobody outside a search committee knows what that means. Everyone inside one knows
     exactly.
-  reward: 'Reward: Leveling up is your job. You don''t get rewards for doing your
-    job.'
+  reward: 'Reward: None. This is the job. The job does not come with a box.'
   rank: 0
   featured: true
 - key: review-milestone-2026-10-04

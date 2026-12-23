@@ -28,6 +28,8 @@ sync: github
 
 - State 2026-12-22: 12-21 weekly refresh (512 citations) and the 12-16 per-year achievement rules are on GitHub.
   Open: should small perks headline the homepage card (`featured: false`)? Still `git fetch` first (see Notes).
+  Also 12-22: the one book-verbatim achievement line rewritten, ledger entry hand-fixed
+  (`logs/2026-12-22_achievement-borrowed-line.md`); DCC list to be mined for trigger patterns once Peter supplies it.
 - Scholar refresh is automatic: laptop launchd job, Mondays 08:30, refreshes + notifies, never commits (CLAUDE.md
   "Weekly check"). When it notifies: review, then commit + push the snapshot, `scholar.json`, ledger, `tree.json`.
 - Publications change in `5_skilltree/data/articles.yml`, never in the CV: edit → rate in the Shiny app if new →

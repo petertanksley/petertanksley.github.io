@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated": "2026-12-21 08:30",
+    "generated": "2026-12-22 22:54",
     "hex_w": 100,
     "hex_h": 115.47,
     "width": 2781,
@@ -68,7 +68,7 @@
             "title": "You've Become Marginally Harder to Ignore.",
             "tier": null,
             "box": null,
-            "reward": "Reward: Leveling up is your job. You don't get rewards for doing your job."
+            "reward": "Reward: None. This is the job. The job does not come with a box."
           }
         ]
       }
