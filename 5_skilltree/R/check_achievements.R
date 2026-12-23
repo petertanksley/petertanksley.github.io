@@ -18,7 +18,8 @@
 # reached; read scholar.by_year, stable keys), revival (a dormant paper's count rises; reads articles.<id>.scholar_by_year), manual (never fires from snapshots: a
 # template for hand-logged events in data/achievements_manual.yml, rendered and merged by --log and --replay),
 # venue_repeat (the 2nd / 3rd / 5th paper in one journal; reads the snapshot's `venues` map, stable keys), burst (a paper
-# gains `at` or more citations in a week, measured from its earlier peak).
+# gains `at` or more citations in a week, measured from its earlier peak), ledger (the ledger's own count reaches a
+# number in `at`; see meta_cards()).
 #
 # The ledger is committed: every fired achievement is written out in full (rendered text, metric, old and new
 # values, snapshot date) with a `key` (<id>-<date>) that the site uses as the anchor. The site renders from the
@@ -59,6 +60,7 @@ expand <- function(r) {
 rules <- flatten(map(rules, expand))
 manual_rules <- keep(rules, ~ identical(.x$trigger, "manual")); manual_rules <- set_names(manual_rules, map_chr(manual_rules, "id"))
 rules <- discard(rules, ~ identical(.x$trigger, "manual"))
+meta_rules <- keep(rules, ~ identical(.x$trigger, "ledger")); rules <- discard(rules, ~ identical(.x$trigger, "ledger"))
 files <- sort(list.files(snap_dir, pattern = "^\\d{4}-\\d{2}-\\d{2}\\.json$", full.names = TRUE))
 if (length(files) < 2) cat("no previous snapshot in", snap_dir, "; nothing to compare, manual events only\n")
 date_of <- function(f) str_remove(basename(f), "\\.json$")
@@ -305,6 +307,28 @@ write_ledger <- function(ledger) {
   writeLines(c(header, as.yaml(ledger, indent.mapping.sequence = TRUE, handlers = list(logical = tf))), LEDGER)
 }
 
+# ---- achievements about achievements (Peter, 2026-12-23) ---------------------------------------------
+# A `trigger: ledger` rule never looks at a snapshot: it fires when the ledger itself reaches a count in `at`. The
+# count is achievements earned as the site counts them (a batch card counts once per paper) and leaves out these cards
+# themselves, so one can never trigger the next. The card is dated to the entry that crossed the line; the key is
+# <rule>-<count>, once ever; {rung} is the count reached. `from:` applies to the crossing date.
+meta_cards <- function(entries, have) {
+  if (!length(meta_rules) || !length(entries)) return(list())
+  es <- discard(entries, ~ .x$id %in% map_chr(meta_rules, "id")); if (!length(es)) return(list())
+  es <- es[order(map_chr(es, "date"))]; cum <- cumsum(map_dbl(es, ~ as.numeric(.x$count %||% 1)))
+  out <- list()
+  for (r in meta_rules) for (at in unlist(r$at)) {
+    key <- paste(r$id, at, sep = "-"); i <- which(cum >= at)[1]
+    if (is.na(i) || key %in% have) next
+    d <- es[[i]]$date; if (!is.null(r$from) && d < format(r$from)) next
+    o <- if (i > 1) cum[i - 1] else 0; n <- cum[i]; extra <- list(rung = format(at)); rw <- reward_of(r, o, n, key, extra)
+    out[[length(out) + 1]] <- list(key = key, id = r$id, date = d, metric = "ledger", old = as.integer(o), new = as.integer(n),
+      title = fill(pick(r$title, key, "title"), o, n, NULL, extra), body = fill(pick(r$body %||% "", key, "body"), o, n, NULL, extra),
+      reward = rw$text, rank = 0L, featured = TRUE)
+  }
+  out
+}
+
 # ---- manual events ---------------------------------------------------------------------------------
 # data/achievements_manual.yml is hand-appended, one entry per event: {kind, date, what, where?, note?, approx?, slug?}.
 # `kind` names a `trigger: manual` rule in achievements.yml, whose title / body / reward render the entry ({what}
@@ -371,6 +395,9 @@ if (do_replay) {
   used <- c(used, map_chr(manual, "key")); kept <- kept + sum(m_old); added <- added + sum(!m_old)
   m_gone <- keep(by_key, ~ identical(.x$source, "manual") && !(.x$key %||% "") %in% used)
   ledger <- c(ledger, unname(m_gone)); used <- c(used, names(m_gone)); kept <- kept + length(m_gone)
+  # cards about the ledger itself: kept as written when already in (the orphan pass above may have carried them), rendered when new
+  mc <- discard(meta_cards(ledger, character()), ~ .x$key %in% used); mc_old <- map_lgl(mc, ~ !is.null(by_key[[.x$key]]))
+  ledger <- c(ledger, map2(mc, mc_old, ~ if (.y) by_key[[.x$key]] else .x)); used <- c(used, map_chr(mc, "key")); kept <- kept + sum(mc_old); added <- added + sum(!mc_old)
   cat(sprintf("manual events: %d (%d kept as written, %d new)%s\n", length(manual), sum(m_old), sum(!m_old),
               if (length(m_gone)) sprintf(", %d no longer in %s kept", length(m_gone), basename(MANUAL)) else ""))
   # anything left whose date matches no snapshot pair (a snapshot was removed): keep it at the end and say so
@@ -396,8 +423,11 @@ pending <- keep(manual, ~ !.x$key %in% keys)
 for (a in pending) cat(sprintf("\n[manual %s] %s\nNew achievement! %s\n%s\n%s\n", a$date, a$what, a$title, a$body, a$reward))
 cat(sprintf("%d manual event%s not yet in the ledger\n", length(pending), if (length(pending) == 1) "" else "s"))
 
-if (do_log && length(c(fired, pending))) {
-  add <- c(keep(fired, ~ !.x$key %in% keys), pending)
+add  <- c(keep(fired, ~ !.x$key %in% keys), pending)
+meta <- meta_cards(c(ledger, add), keys)
+for (a in meta) cat(sprintf("\n[%s] the ledger: %d -> %d\nNew achievement! %s\n%s\n%s\n", a$id, a$old, a$new, a$title, a$body, a$reward))
+if (do_log && length(c(fired, pending, meta))) {
+  add <- c(add, meta)
   write_ledger(c(ledger, add))
-  cat(sprintf("logged %d new (%d already in %s)\n", length(add), length(fired) + length(pending) - length(add), basename(LEDGER)))
+  cat(sprintf("logged %d new (%d already in %s)\n", length(add), length(fired) + length(pending) + length(meta) - length(add), basename(LEDGER)))
 }

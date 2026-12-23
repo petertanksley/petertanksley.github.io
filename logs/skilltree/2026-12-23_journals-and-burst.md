@@ -46,3 +46,14 @@ All wording (batch, journal, burst) is Bob's draft. Peter has not reviewed it.
   drop to 0 and return to 1, no second card under `--log` or `--replay`. The batch and journal/burst suites re-run
   clean. `--replay` over the 19 real snapshots: ledger identical.
 - Wording is Bob's draft, unreviewed, like the rest of today's.
+
+## Later still: ledger-count card and named-item rewards (pick-list items 6 and 8)
+
+- `meta-count` (`trigger: ledger`): a card when the ledger reaches 25 / 50 / 100 / 250 achievements. Counts as the site
+  does, excludes its own cards, dated to the entry that crossed, keyed `meta-count-<count>`. Ledger is at 10.
+- Named items: wording only. One item variant added to `h-index-up`, `i10-up`, and `year-beat`; `meta-count` uses items
+  for all three of its rewards.
+- Verified with the thresholds temporarily at 12 / 13 against the batch test ledger (10 real + 2 solo + one x4 batch):
+  both fired once, with the batch counted as four; a second `--log` added nothing; `--replay` kept both as written.
+  Thresholds restored to 25 / 50 / 100 / 250. Real dry run: nothing fires. Real `--replay`: ledger identical.
+- Wording is Bob's draft, unreviewed.

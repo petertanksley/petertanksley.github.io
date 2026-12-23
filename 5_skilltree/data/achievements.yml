@@ -36,6 +36,9 @@
 #                      the card rides on the newest paper in that journal; fills {venue} {nth}. Forward only, stable key
 #            burst     (2026-12-23) per-paper: fires when the paper gains `at` or more citations in a week, measured from
 #                      the highest count it showed in any earlier snapshot and scaled to seven days over longer gaps
+#            ledger    (2026-12-23) reads no snapshot: fires when the count of achievements in the ledger reaches a number
+#                      in `at` (a list). Counts as the site does (a batch card once per paper), leaves out its own
+#                      cards, key <id>-<count>; fills {rung}. Give it a joke or item reward, never a box
 #            manual    never fires from snapshots: the template for one `kind` of hand-logged event in
 #                      data/achievements_manual.yml ({what} {where} {note} {year}); --log renders new events
 #   suppresses  [rule ids]: when this rule fires, those rules' firings in the same snapshot pair are dropped; on a
@@ -66,7 +69,8 @@
 #            is already the paper, does not). {old} {new} {delta} are filled in everywhere below too
 #   body     the fact, then the mock. Second person. Dry, not zany; no profanity; sass about the job,
 #            the appendix, peer review and Peter, never about responders dying (CLAUDE.md)
-#   reward   EITHER a joke line (text; "Reward:" is prefixed if missing)
+#   reward   EITHER a joke line (text; "Reward:" is prefixed if missing). A joke line may hand over a named item
+#            in place of a box ("You've received a ...", 2026-12-23): one specific, slightly disappointing object
 #            OR a box: {type: <Box name>, tier: <Tier>} or tier as a ladder [{at: 100, tier: Silver}, ...]
 #            A rung may carry `role: lead` (or contributing): it then exists only for papers with that role.
 #            `type` may also be a map by the paper's dominant area {biosocial:, criminology:, responders:, mixed:}
@@ -99,6 +103,7 @@
       money. You get nothing.
     - "None. This is the job. The job does not come with a box."
     - "A brief, warm feeling. It has already passed."
+    - "You've received a publisher's tote bag. Inside is a pen that does not work."
 
 - id: citations-century
   metric: scholar.citations
@@ -148,6 +153,7 @@
     - "None. The bar for next year is now this year's total. Congratulations on raising it."
     - "A mild urge to open Google Scholar again. Resist it. You will not."
     - "Nothing. Beating last year is what a year is for."
+    - "You've received a wall calendar for the year that just lost."
 
 - id: year-century
   metric: scholar.by_year
@@ -215,6 +221,7 @@
     - "None. Ten is the minimum. You do not get a box for meeting the minimum."
     - "The knowledge that Google Scholar noticed. Google Scholar notices everything."
     - "None. Somewhere a bibliometrician is nodding, which is the most any of us get."
+    - "You've received one reprint request. It is from a journal you have never heard of, and it wants a fee."
 
 # 2026-09-27: milestone ladders alongside the step jokes above. The step rules mock every tick; these hand out a
 # Committee Box at the round numbers a search committee would actually notice. Ladders, so a jump over two rungs fires
@@ -624,6 +631,31 @@
       - {at: 30, tier: Gold}
       - {at: 50, tier: Platinum}
       - {at: 100, tier: Legendary}
+
+# Peter, 2026-12-23: achievements about achievements. Fires when the ledger itself reaches 25 / 50 / 100 / 250 (10 when
+# adopted). The rewards are named items, not boxes.
+- id: meta-count
+  metric: ledger
+  trigger: ledger
+  at: [25, 50, 100, 250]
+  title:
+    - "A Card About the Cards."
+    - "The System Congratulates Itself."
+    - "Achievement: Achievements."
+  body:
+    - >-
+      You have now earned {rung} achievements. This one is for having the others, which is the kind of accounting
+      that gets a grant audited.
+    - >-
+      {rung} achievements. Most of them were for a number going up by one. This one is for the number of those going
+      up.
+    - >-
+      The system has now congratulated you {rung} times and has decided that this, too, deserves congratulations. It
+      does not count toward the next one.
+  reward:
+    - "You've received a binder to keep the other {rung} in. The binder is not an achievement."
+    - "You've received a laminated certificate stating that you hold {rung} certificates."
+    - "You've received a second, smaller trophy shelf."
 
 # ---- manual kinds (Peter, 2026-10-01) ---------------------------------------------------------------------------
 # trigger: manual never fires from snapshots. Each rule is the template for one `kind` in data/achievements_manual.yml,

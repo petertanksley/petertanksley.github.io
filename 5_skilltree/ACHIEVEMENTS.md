@@ -89,6 +89,7 @@ is the one way to rewrite history from today's rules.
 | `venue_repeat`: the 2nd / 3rd / 5th paper in one journal (2026-12-23) | doing X again | Bronze, Silver, Gold; Repeat Customer Box |
 | `burst`: one paper gains 4+ citations in a week (2026-12-23) | several at one stroke | Bronze, flat; Momentum Box |
 | `threshold` at 1 on a paper still in press or a preprint (`early-cite`, 2026-12-23) | finishing before it was assigned | Silver, flat; Advance Copy Box |
+| `ledger`: the ledger itself reaches 25 / 50 / 100 / 250 entries (`meta-count`, 2026-12-23) | the system awarding itself | none: a named item |
 | Celestial | never | nothing (tenure was the one; cut 2026-10-11, not on the tenure track) |
 
 Peter, 2026-09-19: "attainable, not rock-star." With 30 papers (7 at zero, 8 at one to nine, 15 at ten to
@@ -223,6 +224,15 @@ wobbles, and `from:` keeps `--replay` from backfilling it. It suppresses `paper-
 lead-author paper gets this Silver in place of its first-citation Bronze, not both. The two preprints were already
 cited when the rule was adopted and stay silent; the two in-press papers have no Scholar row yet and can earn it.
 `--replay` now also drops a second firing of a key already used earlier in the same run.
+
+**Achievements about achievements, and named items** (Peter, 2026-12-23; items 6 and 8 of the pick-list). `meta-count`
+uses the `ledger` trigger: it reads no snapshot and fires when the count of achievements in the ledger reaches a number
+in `at`. The count is the one the site shows (a batch card counts once per paper) minus these cards themselves, so one
+can never trigger the next; the card is dated to the entry that crossed the line and keyed `<rule>-<count>`. It is
+career-level, so it sits on the character sheet. Its rewards are **named items**: a joke reward may hand over one
+specific, slightly disappointing object ("You've received a ...") where the books hand over a souvenir hat. No code
+was needed for that, only wording; `h-index-up`, `i10-up` and `year-beat` each gained one item variant. Because a new
+variant shifts the hash pick, it changes which line future firings draw, never an earned one.
 
 **Batch cards** (Peter, 2026-12-23; from the full wiki list, where seven of one achievement arrive as a single card
 marked x7). When one per-paper rule fires for three or more papers in the same refresh (`BATCH_MIN` in
