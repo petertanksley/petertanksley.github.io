@@ -31,9 +31,16 @@
 #                      reached (judged against the highest count any earlier year showed in any snapshot, so Scholar jitter
 #                      cannot re-fire it); fills {year} {rung} {best}. Both annual triggers are forward-only, use stable
 #                      keys (<id>-<year> / <id>-<rung>) and read the year off the snapshot date, never the clock
+#            venue_repeat  (2026-12-23) fires when a journal's count of your CV-numbered articles reaches a rung of the
+#                      reward ladder (the 2nd, 3rd, 5th paper in the same journal). Reads the snapshot's `venues` map;
+#                      the card rides on the newest paper in that journal; fills {venue} {nth}. Forward only, stable key
+#            burst     (2026-12-23) per-paper: fires when the paper gains `at` or more citations in a week, measured from
+#                      the highest count it showed in any earlier snapshot and scaled to seven days over longer gaps
 #            manual    never fires from snapshots: the template for one `kind` of hand-logged event in
 #                      data/achievements_manual.yml ({what} {where} {note} {year}); --log renders new events
-#   suppresses  [rule ids]: when this rule fires, those rules' firings in the same snapshot pair are dropped
+#   suppresses  [rule ids]: when this rule fires, those rules' firings in the same snapshot pair are dropped; on a
+#            per-paper rule it silences the named per-paper rules for the same paper only
+#   from     YYYY-MM-DD: the rule ignores every snapshot dated before this, so --replay cannot backfill it (2026-12-23)
 #   forward_only  true: never fires when the old snapshot lacked the metric (per-event rules; Peter, 2026-10-03)
 #   by_tag   {<tag>: {title, body, reward}}: overrides used when the paper carries that tag in articles.yml `tags`
 #   batch    (2026-12-23, per-paper rules only) {title, body}: when the rule fires for 3 or more papers in one refresh
@@ -267,6 +274,7 @@
 - id: paper-cited
   metric: articles.*.scholar
   trigger: ladder
+  suppresses: [burst]        # a paper that crosses a rung and bursts in the same refresh gets the rung card only
   title:
     - "Someone Was Looking for a Reference."
     - "You've Been Cited. It Was Probably Fine."
@@ -320,6 +328,43 @@
       - >-
         {n} of your papers reached a new rung at the same time. They did not coordinate. Papers never do; that is
         what coauthors are for.
+
+# Peter, 2026-12-23: Burst. One paper picks up four or more citations in a week (once in the first 18 snapshot pairs).
+# A small perk, flat Bronze. Mortality papers take plainer wording: nothing about popularity on a paper about deaths.
+- id: burst
+  metric: articles.*.scholar
+  trigger: burst
+  at: 4
+  from: 2026-12-23           # forward only: a --replay must not hand out bursts from before the rule existed
+  title:
+    - "A Good Week."
+    - "Somebody Assigned You as Reading."
+    - "All at Once, Then."
+  body:
+    - >-
+      Your {year} paper in {venue} picked up {delta} citations since the last refresh. Either a review article just
+      came out or a seminar syllabus did. Both count, and only one of them involved reading it.
+    - >-
+      {delta} new citations for your {year} paper in {venue} in a single week. Papers do not get better overnight.
+      Somebody simply found it, and then told the rest of the lab.
+    - >-
+      Your {year} {venue} paper went from {old} citations to {new} in about a week. It will now do nothing for three
+      months, to keep you humble.
+  reward:
+    type: Momentum Box
+    tier: Bronze
+  by_tag:
+    mortality:
+      title:
+        - "In Demand."
+        - "Needed, Several Times Over."
+      body:
+        - >-
+          Your {year} paper in {venue} picked up {delta} citations since the last refresh. The numbers were needed,
+          and several people needed them in the same week.
+        - >-
+          {delta} new citations in a week for your {year} paper in {venue}. Surveillance work gets cited when
+          somebody has a question it answers, and this week several people did.
 
 # Peter, 2026-09-20: an achievement for starting a lineage. articles.<id>.lineage (written by fetch_scholar.R from
 # articles.yml) is the number of papers downstream of a paper that itself builds on none of Peter's earlier work;
@@ -471,6 +516,56 @@
       - {at: 25, tier: Bronze}
       - {at: 50, tier: Bronze}
       - {at: 100, tier: Bronze}
+
+# Peter, 2026-12-23: journals. Two rules, both forward only in effect (23 journals and five repeats when adopted, all
+# silent): a ladder on the number of DISTINCT journals (career.venues), and venue_repeat for going back to the same one.
+# Name the journal, never rank it (CLAUDE.md: no impact factors or prestige in prose).
+- id: journal-milestone
+  metric: career.venues
+  trigger: ladder
+  title:
+    - "No Fixed Address."
+    - "The Submission Portals Know You."
+    - "Well Travelled."
+  body:
+    - >-
+      You have now published in {new} different journals. That is {new} submission portals, {new} passwords, and
+      {new} sets of formatting requirements, no two of which agree.
+    - >-
+      {new} journals have printed your work. A more focused scholar would have picked a home by now. You have picked
+      {new}.
+    - >-
+      Journal number {new}. Each one asked you to suggest reviewers, and each time you suggested the same four people.
+  reward:
+    type: Masthead Box
+    tier:
+      - {at: 25, tier: Bronze}
+      - {at: 30, tier: Silver}
+      - {at: 40, tier: Gold}
+      - {at: 50, tier: Platinum}
+
+- id: journal-repeat
+  metric: venues
+  trigger: venue_repeat
+  title:
+    - "They Let You Back In."
+    - "Return Customer."
+    - "A Regular."
+  body:
+    - >-
+      Your {year} paper is your {nth} in {venue}. The editors have seen your work before and accepted it anyway.
+    - >-
+      That makes {new} papers in {venue}. You know the reference style by heart now, and it has still changed since
+      last time.
+    - >-
+      Paper number {new} in {venue}. Somewhere in the editorial office your name no longer has to be looked up.
+      Whether that helps is not recorded.
+  reward:
+    type: Repeat Customer Box
+    tier:
+      - {at: 2, tier: Bronze}
+      - {at: 3, tier: Silver}
+      - {at: 5, tier: Gold}
 
 - id: article-milestone
   metric: career.articles

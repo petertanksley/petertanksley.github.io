@@ -172,6 +172,7 @@ Exception: the CV (`2_cv/`) is formal and stays formal. Publication titles there
   renders new ones). **Forward only**: no retrospective achievements except cumulative milestones (`career.*` ladders).
   Reviews are counted from the `/bob review` archive; publish the count only, never a journal or date (blind review).
   **Batch cards** (2026-12-23): three or more papers firing one per-paper rule in one refresh collapse into a single ledger entry with `count` and `papers`, shown as one (xN) card; mortality-tagged papers never join one; forward only. Any code that reads the ledger must handle an entry with `papers` and no `article`.
+  **Journals and burst** (2026-12-23): snapshots carry a `venues` map and `career.venues`; a ladder counts distinct journals, `venue_repeat` fires on the 2nd / 3rd / 5th paper in one journal (name the journal, never rank it), and `burst` fires when a paper gains 4+ citations in a week. A rule may carry `from: <date>` so `--replay` cannot backfill it.
   **Annual rules** (2026-12-16): `year_beat` (this year passes last year) and `year_first` (first calendar year to reach each 100 / 1000, Bronze / Silver Calendar Box) read `scholar.by_year` with stable ledger keys so Scholar jitter cannot re-fire them; they are small perks, not events. Details in `5_skilltree/ACHIEVEMENTS.md`.
 - **Impact-factor pips** (2026-09-19): 1-3 gold dots inside a hex's top vertex mark the venue's Clarivate JIF in
   the JCR year **before** the article's year (`JIF_LAG`), at `IMPACT_TIERS` 5 / 10 / 25 in `build_tree.R`; the panel

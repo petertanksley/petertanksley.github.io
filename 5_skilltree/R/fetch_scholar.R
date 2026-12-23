@@ -115,6 +115,12 @@ count_reviews <- function() {
   length(rows)                                            # one table row per submitted round
 }
 career <- list(articles = sum(map_lgl(arts, ~ !is.null(.x$cv_number))), reviews = count_reviews())
+# venues (2026-12-23): per journal, how many CV-numbered articles (published + in press) it holds and which is the
+# newest (highest cv_number), for the journal achievements: `venue_repeat` reads this map, and the distinct count goes
+# into career.venues for the ordinary ladder. Names are the CV's own spelling of the venue.
+cv_arts <- keep(arts, ~ !is.null(.x$cv_number) && !is.null(.x$venue))
+venues  <- map(split(cv_arts, map_chr(cv_arts, "venue")), ~ list(n = length(.x), latest = .x[[which.max(map_int(.x, "cv_number"))]]$id))
+career$venues <- length(venues)
 
 sch <- tryCatch(fetch_scholar(), error = function(e) {
   warning("Google Scholar fetch FAILED: ", conditionMessage(e), if (!is.null(prev)) "; keeping the previous snapshot's Scholar block" else "", call. = FALSE)
@@ -173,7 +179,8 @@ out <- list(
               sources = list(scholar = if (!is.null(sch)) "live" else if (!is.null(prev)) paste("snapshot", prev$meta$fetched) else "unavailable")),
   scholar  = if (!is.null(sch)) c(sch$stats, list(by_year = sch$history)) else prev$scholar,
   articles = articles,
-  career   = career
+  career   = career,
+  venues   = venues
 )
 
 # ---- report ----------------------------------------------------------------------------------------
@@ -188,13 +195,13 @@ if (!is.null(m)) {
 cat(sprintf("%-34s %8s\n", "id", "scholar"))
 for (id in ids) cat(sprintf("%-34s %8s\n", id, fmt(articles[[id]]$scholar)))
 
-cat(sprintf("career: %s articles, %s reviews\n", fmt(career$articles), fmt(career$reviews)))
+cat(sprintf("career: %s articles, %s reviews, %s journals\n", fmt(career$articles), fmt(career$reviews), fmt(career$venues)))
 # a quiet week writes no snapshot: compare only what achievements and the site read (profile stats, per-paper counts,
 # lineage, career counts), so 52 identical files a year never land in git
 if (skip_same) {
   if (is.null(sch)) { cat("\nScholar unavailable; --skip-unchanged: nothing written\n"); quit(save = "no", status = 3) }
   fingerprint <- function(x) toJSON(list(s = x$scholar[c("citations", "citations_5y", "h_index", "h_index_5y", "i10", "i10_5y")],
-                                         a = map(x$articles, ~ list(.x$scholar, .x$lineage)), c = x$career),
+                                         a = map(x$articles, ~ list(.x$scholar, .x$lineage)), c = x$career, v = map(x$venues, "n")),
                                     auto_unbox = TRUE, null = "null", na = "null")
   if (!is.null(prev) && identical(fingerprint(out), fingerprint(prev))) { cat("\nno change since the newest snapshot; nothing written\n"); quit(save = "no", status = 4) }
 }

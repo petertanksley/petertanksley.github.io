@@ -31,7 +31,9 @@ sync: github
   Also 12-22: the one book-verbatim achievement line rewritten, ledger entry hand-fixed
   (`logs/2026-12-22_achievement-borrowed-line.md`). DCC list mined: pick-list awaiting Peter in
   `logs/skilltree/2026-12-22_dcc-list-trigger-patterns.md`. Item 1 built 2026-12-23 (batch (xN) cards,
-  `logs/skilltree/2026-12-23_batch-cards.md`); Peter likes all eight, next up are burst and cited-while-in-press.
+  `logs/skilltree/2026-12-23_batch-cards.md`); then journal rules and burst
+  (`logs/skilltree/2026-12-23_journals-and-burst.md`). Peter likes all eight; next is cited-while-in-press. Batch,
+  journal, and burst wording is Bob's draft, not yet reviewed by Peter.
 - Scholar refresh is automatic: laptop launchd job, Mondays 08:30, refreshes + notifies, never commits (CLAUDE.md
   "Weekly check"). When it notifies: review, then commit + push the snapshot, `scholar.json`, ledger, `tree.json`.
 - Publications change in `5_skilltree/data/articles.yml`, never in the CV: edit → rate in the Shiny app if new →

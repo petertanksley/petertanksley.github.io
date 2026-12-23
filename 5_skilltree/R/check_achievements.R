@@ -16,7 +16,9 @@
 # log10 (reaches a new power of ten), ladder (reaches a rung `at` of the reward tier ladder that old had not),
 # year_beat / year_first (this year's count passes last year's total / first reaches a multiple of `every` no earlier year
 # reached; read scholar.by_year, stable keys), revival (a dormant paper's count rises; reads articles.<id>.scholar_by_year), manual (never fires from snapshots: a
-# template for hand-logged events in data/achievements_manual.yml, rendered and merged by --log and --replay).
+# template for hand-logged events in data/achievements_manual.yml, rendered and merged by --log and --replay),
+# venue_repeat (the 2nd / 3rd / 5th paper in one journal; reads the snapshot's `venues` map, stable keys), burst (a paper
+# gains `at` or more citations in a week, measured from its earlier peak).
 #
 # The ledger is committed: every fired achievement is written out in full (rendered text, metric, old and new
 # values, snapshot date) with a `key` (<id>-<date>) that the site uses as the anchor. The site renders from the
@@ -154,6 +156,31 @@ annual <- function(r, old, new, old_date, new_date) {
   list(o = o, n = n, key = paste(r$id, rung, sep = "-"), extra = list(year = Y, rung = rung, best = best))
 }
 
+# Journal repeats (Peter, 2026-12-23). Each snapshot carries `venues`: {<journal>: {n, latest}} (fetch_scholar.R; CV-numbered
+# articles only). A `venue_repeat` rule becomes one rule per journal whose count reached a rung of the reward ladder
+# that the old snapshot had not: the 2nd, 3rd, 5th paper in the same journal. The card rides on the newest paper in
+# that journal (`latest`), so its hex gets the numeral. Forward only (a snapshot without `venues` fires nothing, so
+# repeats from before 2026-12-21 stay silent) and the key is stable (<rule>-<journal>-<rung>): once per journal per rung.
+ORD <- c("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth")
+venue_rules <- function(r, old, new) {
+  if (is.null(old$venues) || is.null(new$venues)) return(list())
+  at <- map_dbl(r$reward$tier, "at")
+  unname(compact(imap(new$venues, function(v, name) {
+    n <- as.numeric(v$n); o <- as.numeric(old$venues[[name]]$n %||% 0); hit <- at[n >= at & o < at]
+    if (!length(hit)) return(NULL)
+    e <- r; e$id <- paste(r$id, slug_of(name), sep = "-"); e$paper <- if (is.null(v$latest)) NULL else arts[[v$latest]]
+    e$pre <- list(o = o, n = n, key = paste(e$id, max(hit), sep = "-"), extra = list(venue = name, nth = if (n <= length(ORD)) ORD[n] else paste0(n, "th")))
+    e })))
+}
+# Burst (Peter, 2026-12-23): one paper gains `at` or more citations in a week. The gain is measured from the highest
+# count the paper had shown in ANY earlier snapshot, not just the last one, so a Scholar dip followed by a recovery is
+# not a burst; and it is scaled to a seven-day rate when the two snapshots are further apart than that (a month's
+# gap is not a burst either). Snapshots closer than a week count as they are.
+burst_from <- function(id, o, old_date) {
+  fs <- files[map_chr(files, date_of) <= old_date]
+  max(c(o, map_dbl(fs, ~ as.numeric(snap_of(.x)$articles[[id]]$scholar %||% NA))), na.rm = TRUE)
+}
+
 # everything that fires between two snapshots, rendered; `quiet` suppresses the per-achievement printout (replay)
 
 # Batch cards (Peter, 2026-12-23; the books hand out seven of one achievement as a single card marked x7). When one
@@ -203,16 +230,24 @@ fire <- function(old_file, new_file, quiet = FALSE, have = character(), members 
   # min_age: a per-paper rule ignores papers younger than this many calendar years at the snapshot date. A paper
   # that was too young at the OLD snapshot counts as 0 there, so its first eligible snapshot fires the rung it sits on.
   age_ok <- function(r, date) is.null(r$min_age) || is.null(r$paper) || (as.integer(substr(date, 1, 4)) - r$paper$year) >= r$min_age
-  for (r in rules) {
+  for (r in flatten(map(rules, ~ if (identical(.x$trigger, "venue_repeat")) venue_rules(.x, old, new) else list(.x)))) {
     if (!age_ok(r, new_date)) next
+    if (!is.null(r$from) && new_date < format(r$from)) next     # `from:` a rule adopted on a date never fires on earlier snapshots, even on --replay
     ann <- NULL                                                 # annual triggers compute their own o, n, key and fill-ins
     if (r$trigger %in% c("year_beat", "year_first")) { ann <- annual(r, old, new, old_date, new_date); if (is.null(ann)) next; o <- ann$o; n <- ann$n
+    } else if (!is.null(r$pre)) { ann <- r$pre; o <- ann$o; n <- ann$n                    # venue_repeat: venue_rules() already decided
     } else { o <- dig(old, r$metric); n <- dig(new, r$metric) }
     if (is.na(n)) next
     extra <- if (is.null(ann)) NULL else map(ann$extra, format)
     if (identical(r$trigger, "revival")) {                     # judged on the raw values: no zero-fill, old must be eligible too
       rv <- revived(r, old, new, old_date, new_date, o, n); if (is.null(rv)) next
       extra <- list(silent = format(rv), ys = if (rv == 1) "" else "s")
+    }
+    if (identical(r$trigger, "burst")) {                       # a paper with no earlier count cannot burst
+      if (is.na(o) || is.null(r$paper)) next
+      from <- burst_from(r$paper$id, o, old_date); span <- as.numeric(as.Date(new_date) - as.Date(old_date))
+      if ((n - from) * 7 / max(span, 7) < r$at) next
+      o <- from
     }
     # forward_only (Peter, 2026-10-03): a metric the old snapshot did not carry yet never fires (no dump of past events
     # the first time a count is recorded). Cumulative ladders leave it off, so they may fire once for history.
@@ -227,6 +262,7 @@ fire <- function(old_file, new_file, quiet = FALSE, have = character(), members 
       ladder    = { at <- map_dbl(rungs_of(r), "at"); length(at) > 0 && any(n >= at & o < at) },
       revival   = TRUE,                                        # revived() already decided
       year_beat = TRUE, year_first = TRUE,                     # annual() already decided
+      venue_repeat = TRUE, burst = TRUE,                       # venue_rules() / the burst block already decided
       stop("unknown trigger '", r$trigger, "' in rule ", r$id))
     if (!hit) next
     key <- if (is.null(ann)) paste(r$id, new_date, sep = "-") else ann$key     # annual keys are stable: rule + year or rung
@@ -241,7 +277,8 @@ fire <- function(old_file, new_file, quiet = FALSE, have = character(), members 
     if (!is.na(rw$box))  a$box  <- rw$box
     a$rank     <- if (is.na(rw$tier)) 0L else match(rw$tier, TIERS)                # sorts the page within a date; 0 = joke reward
     a$featured <- is.null(r$paper) || !isFALSE(r$paper$featured)                  # the homepage card skips unfeatured papers (CLAUDE.md)
-    a$suppresses <- r$suppresses                                                  # dropped below, never written
+    # a per-paper rule silences the named rules for the SAME paper too (paper-cited over burst: one card per event)
+    a$suppresses <- c(r$suppresses, if (!is.null(r$paper) && length(r$suppresses)) paste(r$suppresses, r$paper$id, sep = "-"))   # dropped below, never written
     a$.base <- r$base; a$.batch <- r$batch; a$.tagged <- isTRUE(r$tag_hit) || any(unlist(r$paper$tags) %in% BATCH_SOLO); a$.metric <- sub(paste0(".", r$paper$id %||% "", "."), ".*.", r$metric %||% "", fixed = TRUE)   # for collapse_batches(), never written
     fired[[length(fired) + 1]] <- a
   }

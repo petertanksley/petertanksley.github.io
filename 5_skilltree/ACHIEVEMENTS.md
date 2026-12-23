@@ -85,6 +85,9 @@ is the one way to rewrite history from today's rules.
 | hand-logged events (`trigger: manual`, 2026-10-03) | Benefactor boxes, boss kills | talk Silver, grant Gold, award Platinum, media Bronze, IRB first try Legendary (tenure Celestial cut 2026-10-11) |
 | `ladder` on `career.reviews` 10 / 25 / 50 / 100 | crossing a count | Bronze at every rung: reviews have a Bronze ceiling, ever |
 | `ladder` on `career.articles` 10 / 20 / 30 / 50 / 100 | crossing a count | Bronze, Silver, Gold, Platinum, Legendary; Bibliography Box |
+| `ladder` on `career.venues` 25 / 30 / 40 / 50, distinct journals (2026-12-23) | crossing a count | Bronze, Silver, Gold, Platinum; Masthead Box |
+| `venue_repeat`: the 2nd / 3rd / 5th paper in one journal (2026-12-23) | doing X again | Bronze, Silver, Gold; Repeat Customer Box |
+| `burst`: one paper gains 4+ citations in a week (2026-12-23) | several at one stroke | Bronze, flat; Momentum Box |
 | Celestial | never | nothing (tenure was the one; cut 2026-10-11, not on the tenure track) |
 
 Peter, 2026-09-19: "attainable, not rock-star." With 30 papers (7 at zero, 8 at one to nine, 15 at ten to
@@ -192,6 +195,24 @@ the news stream). Four surfaces, all reading the ledger:
 Titles are the joke, as in the books ("Patient Zero.", "Please Stop Refreshing Google Scholar."), vaguely about
 the feat and never the bare fact; the body carries the fact (Peter, 2026-09-20). The paper is named by the `paper`
 field, printed as a byline on the page and card but not in the panel, which is already the paper.
+
+**Journals** (Peter, 2026-12-23: "achievements for new journals? or repeat pubs in journals?"). `fetch_scholar.R` writes
+`venues: {<journal>: {n, latest}}` into each snapshot (CV-numbered articles; the CV's own spelling of the venue) and the
+distinct count as `career.venues`. Two rules. `journal-milestone` is an ordinary ladder on `career.venues`: a card per
+new journal would fire on nearly every paper (23 of the first 29 were a first appearance), so new journals are counted,
+not announced. `journal-repeat` uses the `venue_repeat` trigger: a journal's count reaching 2, 3, or 5; the card rides
+on the newest paper in that journal; key `<rule>-<journal>-<rung>`, so once per journal per rung. Forward only: the
+2026-12-21 snapshot was backfilled with the map (23 journals, five with repeats), so everything already true is silent
+and the next paper is the first that can fire. Name the journal, never rank it.
+
+**Burst** (Peter, 2026-12-23; item 2 of the pick-list). A paper that gains `at: 4` or more citations in a week. Two
+guards: the gain is measured from the highest count the paper showed in any earlier snapshot (a Scholar dip and
+recovery is not a burst), and over a gap longer than seven days it is scaled to a weekly rate. Snapshots closer
+together than a week count as they are. `paper-cited` suppresses it for the same paper, so a paper that crosses a rung
+and bursts in one refresh gets the rung card only. `from: 2026-12-23` keeps `--replay` from handing out bursts for
+weeks before the rule existed (one would have fired, 2026-10-11). The pick-list said the histogram would guard this;
+it cannot, because a Scholar merge moves the histogram too, so the peak guard replaced it. Mortality papers take
+plainer wording through `by_tag`.
 
 **Batch cards** (Peter, 2026-12-23; from the full wiki list, where seven of one achievement arrive as a single card
 marked x7). When one per-paper rule fires for three or more papers in the same refresh (`BATCH_MIN` in
