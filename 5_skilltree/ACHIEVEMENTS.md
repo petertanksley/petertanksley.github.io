@@ -90,6 +90,7 @@ is the one way to rewrite history from today's rules.
 | `burst`: one paper gains 4+ citations in a week (2026-12-23) | several at one stroke | Bronze, flat; Momentum Box |
 | `threshold` at 1 on a paper still in press or a preprint (`early-cite`, 2026-12-23) | finishing before it was assigned | Silver, flat; Advance Copy Box |
 | `overtake`: a different paper becomes the most cited outright (2026-12-23) | beating something above your level | Gold, flat; Top Shelf Box |
+| `full_set`: every paper from one closed publication year cited at least 1 / 10 / 25 times (2026-12-23) | clearing out a whole category | Bronze, Silver, Gold; Yearbook Box |
 | `ledger`: the ledger itself reaches 25 / 50 / 100 / 250 entries (`meta-count`, 2026-12-23) | the system awarding itself | none: a named item |
 | Celestial | never | nothing (tenure was the one; cut 2026-10-11, not on the tenure track) |
 
@@ -244,6 +245,16 @@ label `articles.leader`, deliberately not `articles.*.`, which would expand it i
 did exactly that and fired 31 cards in a test). Wording is kind to the paper that was passed, and `by_tag` gives a
 mortality paper plain wording. An unfeatured paper taking the lead cannot headline the homepage (`featured` comes from
 the paper).
+
+**Full set** (Peter, 2026-12-23; item 5 of the pick-list). `full-set` fires when every CV-numbered paper from one
+publication year has been cited at least once, ten times, or 25 times, and in the old snapshot they had not all got
+there. Only closed years (before the snapshot's year) with at least `min_n: 3` papers count, so 2020 and 2021 (one
+paper each) never qualify and 2026 becomes eligible in 2027. Career-level, on the character sheet; key
+`full-set-<year>-<rung>`, once ever. A paper the old snapshot did not know is left out of the old check, so adding an
+already-cited paper to a year that was complete all along fires nothing; a jump over two rungs fires the higher only.
+When adopted: 2019 and 2023 already complete at ten, 2022 and 2024 each one paper short of it, 2025 complete at one.
+No paper is attached, so there is no `by_tag`: the wording must sit over a year that includes mortality papers and
+stays on the counting (no roll-call or all-accounted-for phrasing).
 
 **Batch cards** (Peter, 2026-12-23; from the full wiki list, where seven of one achievement arrive as a single card
 marked x7). When one per-paper rule fires for three or more papers in the same refresh (`BATCH_MIN` in

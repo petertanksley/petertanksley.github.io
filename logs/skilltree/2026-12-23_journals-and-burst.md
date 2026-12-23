@@ -68,3 +68,16 @@ All wording (batch, journal, burst) is Bob's draft. Peter has not reviewed it.
   card; the first paper leading again, no second card; a mortality paper taking the lead, the plain wording.
   `--replay` stable. Real dry run: nothing. Real `--replay`: ledger identical. Earlier suites re-run clean.
 - Wording is Bob's draft, unreviewed.
+
+## Full set (pick-list item 5)
+
+- `full_set` trigger: every CV-numbered paper from one closed publication year (three or more papers) cited at least
+  1 / 10 / 25 times. Yearbook Box, Bronze / Silver / Gold. Career-level, key `full-set-<year>-<rung>`, `from: 2026-12-23`.
+- Verified on a synthetic chain: 2022's last paper reaching ten gave Silver; 2026 closing with uncited papers, nothing;
+  all of 2026 jumping past one and ten in a single refresh gave one card (ten) and a x4 batch for the papers; 2024
+  reaching ten gave Silver. Real dry run: nothing. Real `--replay`: ledger identical. Earlier suites clean.
+- Wording changed once after reading the output: "fully accounted for" and "All Present." read like a roll call, which
+  is the wrong echo on this site. Now "Every member of the class of ..." and "No Stragglers."
+- Seen, not fixed: after a batch card is in the ledger, a later `--replay` writes it at the end of its date group
+  instead of where it was. Same content; the page sorts by date and tier, so nothing visible changes.
+- Wording is Bob's draft, unreviewed.

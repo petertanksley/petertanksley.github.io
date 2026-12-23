@@ -19,7 +19,7 @@
 # template for hand-logged events in data/achievements_manual.yml, rendered and merged by --log and --replay),
 # venue_repeat (the 2nd / 3rd / 5th paper in one journal; reads the snapshot's `venues` map, stable keys), burst (a paper
 # gains `at` or more citations in a week, measured from its earlier peak), overtake (a paper becomes the most cited
-# outright; once per paper), ledger (the ledger's own count reaches a
+# outright; once per paper), full_set (every paper from one closed publication year has reached a rung), ledger (the ledger's own count reaches a
 # number in `at`; see meta_cards()).
 #
 # The ledger is committed: every fired achievement is written out in full (rendered text, metric, old and new
@@ -193,6 +193,26 @@ overtake_rules <- function(r, old, new) {
                 extra = list(pyear = arts[[prev]]$year, pvenue = arts[[prev]]$venue %||% "", behind = cn[[prev]]))
   list(e)
 }
+# Full set (Peter, 2026-12-23). Fires when EVERY CV-numbered paper from one publication year has reached a rung of the
+# reward ladder (cited at least once, ten times, ...) and in the old snapshot they had not all reached it. Only closed
+# years (before the new snapshot's year) with at least `min_n` papers count. Career-level: no paper, so the card sits on
+# the character sheet. Key <rule>-<year>-<rung>, once ever, so a paper added to a finished year cannot re-award it; a
+# paper the old snapshot did not know is left out of the old check, so adding an already-cited paper to a year that was
+# complete all along fires nothing. A jump over two rungs fires the higher one only. Fills {setyear} {n} {atleast}.
+fullset_rules <- function(r, old, new, new_date) {
+  if (!length(old$articles) || !length(new$articles)) return(list())
+  at <- map_dbl(r$reward$tier, "at"); cv <- keep(arts, ~ !is.null(.x$cv_number)); now <- as.integer(substr(new_date, 1, 4))
+  cnt <- function(s, ids) map_dbl(ids, ~ as.numeric(s$articles[[.x]]$scholar %||% 0))
+  unname(compact(imap(split(map_chr(cv, "id"), map_int(cv, "year")), function(ids, y) {
+    if (as.integer(y) >= now || length(ids) < (r$min_n %||% 3)) return(NULL)
+    known <- intersect(ids, names(old$articles)); mn <- min(cnt(new, ids)); mo <- if (length(known)) min(cnt(old, known)) else 0
+    hit <- at[mn >= at & mo < at]; if (!length(hit)) return(NULL); top <- max(hit)
+    e <- r; e$id <- paste(r$id, y, sep = "-")
+    e$pre <- list(o = mo, n = mn, key = paste(e$id, top, sep = "-"), extra = list(setyear = y, n = length(ids),
+      atleast = if (top == 1) "once" else paste(if (top <= length(WORDS)) WORDS[top] else top, "times")))
+    e$reward$tier <- keep(r$reward$tier, ~ .x$at == top)[[1]]$tier              # the rung reached, not the rung the minimum happens to sit above
+    e })))
+}
 # Burst (Peter, 2026-12-23): one paper gains `at` or more citations in a week. The gain is measured from the highest
 # count the paper had shown in ANY earlier snapshot, not just the last one, so a Scholar dip followed by a recovery is
 # not a burst; and it is scaled to a seven-day rate when the two snapshots are further apart than that (a month's
@@ -251,7 +271,8 @@ fire <- function(old_file, new_file, quiet = FALSE, have = character(), members 
   # min_age: a per-paper rule ignores papers younger than this many calendar years at the snapshot date. A paper
   # that was too young at the OLD snapshot counts as 0 there, so its first eligible snapshot fires the rung it sits on.
   age_ok <- function(r, date) is.null(r$min_age) || is.null(r$paper) || (as.integer(substr(date, 1, 4)) - r$paper$year) >= r$min_age
-  for (r in flatten(map(rules, ~ switch(.x$trigger %||% "", venue_repeat = venue_rules(.x, old, new), overtake = overtake_rules(.x, old, new), list(.x))))) {
+  for (r in flatten(map(rules, ~ switch(.x$trigger %||% "", venue_repeat = venue_rules(.x, old, new), overtake = overtake_rules(.x, old, new),
+                                        full_set = fullset_rules(.x, old, new, new_date), list(.x))))) {
     if (!age_ok(r, new_date)) next
     # `when: {status: [...]}` (2026-12-23): a per-paper rule that only looks at papers whose status in articles.yml is listed
     if (!is.null(r$when$status) && !(!is.null(r$paper) && (r$paper$status %||% "published") %in% unlist(r$when$status))) next
@@ -285,7 +306,7 @@ fire <- function(old_file, new_file, quiet = FALSE, have = character(), members 
       ladder    = { at <- map_dbl(rungs_of(r), "at"); length(at) > 0 && any(n >= at & o < at) },
       revival   = TRUE,                                        # revived() already decided
       year_beat = TRUE, year_first = TRUE,                     # annual() already decided
-      venue_repeat = TRUE, burst = TRUE, overtake = TRUE,      # venue_rules() / the burst block / overtake_rules() already decided
+      venue_repeat = TRUE, burst = TRUE, overtake = TRUE, full_set = TRUE,      # venue_rules() / the burst block / overtake_rules() already decided
       stop("unknown trigger '", r$trigger, "' in rule ", r$id))
     if (!hit) next
     key <- if (!is.null(ann)) ann$key else if (isTRUE(r$once)) r$id else paste(r$id, new_date, sep = "-")   # annual / venue keys are stable; `once: true` = one card per paper, ever

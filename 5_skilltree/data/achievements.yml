@@ -42,6 +42,9 @@
 #            overtake  (2026-12-23) fires when a paper becomes the most cited outright (strictly ahead of every other;
 #                      a tie is not a lead). Card on the new leader, key <id>-<article>: once per paper, ever. Fills
 #                      {pyear} {pvenue} (the paper it passed) and {behind} (that paper's count)
+#            full_set  (2026-12-23) fires when every CV-numbered paper from one closed publication year (at least `min_n`
+#                      papers, default 3) has reached a rung of the reward ladder. Career-level, key <id>-<year>-<rung>;
+#                      fills {setyear} {n} {atleast}
 #            manual    never fires from snapshots: the template for one `kind` of hand-logged event in
 #                      data/achievements_manual.yml ({what} {where} {note} {year}); --log renders new events
 #   suppresses  [rule ids]: when this rule fires, those rules' firings in the same snapshot pair are dropped; on a
@@ -672,6 +675,35 @@
       - {at: 30, tier: Gold}
       - {at: 50, tier: Platinum}
       - {at: 100, tier: Legendary}
+
+# Peter, 2026-12-23: Full set. Every paper from one publication year has been cited at least once / ten times / 25 times.
+# Closed years with three or more papers only. No paper is attached, so the wording has to sit over a year that may
+# include mortality papers: keep it about the counting.
+- id: full-set
+  metric: articles.year          # a label only (not `articles.*.`)
+  trigger: full_set
+  min_n: 3
+  from: 2026-12-23
+  title:
+    - "The Class of {setyear}."
+    - "A Complete Set."
+    - "No Stragglers."
+  body:
+    - >-
+      Every paper you published in {setyear} has now been cited at least {atleast}. All {n} of them, including the one
+      you had stopped checking.
+    - >-
+      All {n} of your {setyear} papers have now been cited at least {atleast}. A complete set. The last one to get
+      there knows who it is.
+    - >-
+      Every member of the class of {setyear} has now been cited at least {atleast}: {n} papers. It took the slowest of
+      them until now, and nobody is going to mention that.
+  reward:
+    type: Yearbook Box
+    tier:
+      - {at: 1, tier: Bronze}
+      - {at: 10, tier: Silver}
+      - {at: 25, tier: Gold}
 
 # Peter, 2026-12-23: achievements about achievements. Fires when the ledger itself reaches 25 / 50 / 100 / 250 (10 when
 # adopted). The rewards are named items, not boxes.
