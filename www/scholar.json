@@ -356,6 +356,101 @@
   },
   "career": {
     "articles": 29,
-    "reviews": 19
+    "reviews": 19,
+    "venues": 23
+  },
+  "venues": {
+    "Aggression & Violent Behavior": {
+      "n": 1,
+      "latest": "barnes_2019_propensity"
+    },
+    "American Journal of Criminal Justice": {
+      "n": 2,
+      "latest": "blair_2025_we"
+    },
+    "American Journal of Public Health": {
+      "n": 1,
+      "latest": "tanksley_2026_correctional"
+    },
+    "Behavior Genetics": {
+      "n": 1,
+      "latest": "williams_2023_guidelines"
+    },
+    "Child Development": {
+      "n": 1,
+      "latest": "desteiguer_2025_stability"
+    },
+    "Clinical Epigenetics": {
+      "n": 1,
+      "latest": "willems_2024_self"
+    },
+    "Clinical Psychological Science": {
+      "n": 2,
+      "latest": "tanksley_2024_polygenic"
+    },
+    "Current Opinion in Psychology": {
+      "n": 1,
+      "latest": "motz_2019_every"
+    },
+    "Frontiers of Sociology": {
+      "n": 1,
+      "latest": "tanksley_2019_genome"
+    },
+    "Journal of Criminal Justice": {
+      "n": 2,
+      "latest": "eleuterio-da-rocha_2026_striking"
+    },
+    "Journal of Developmental & Life-Course Criminology": {
+      "n": 1,
+      "latest": "liu_2021_adolescent"
+    },
+    "Journal of Experimental Criminology": {
+      "n": 1,
+      "latest": "tanksley_2020_identifying"
+    },
+    "Journal of Occupational and Environmental Medicine": {
+      "n": 3,
+      "latest": "mcallister_2026_inflammation"
+    },
+    "Journal of Personality & Social Psychology": {
+      "n": 1,
+      "latest": "barnes_2024_risk"
+    },
+    "Journal of Research in Crime & Delinquency": {
+      "n": 1,
+      "latest": "wooldredge_2026_upstream"
+    },
+    "Nature": {
+      "n": 1,
+      "latest": "schwaba_2026_robust"
+    },
+    "Nature Human Behavior": {
+      "n": 1,
+      "latest": "wertz_2023_genetic"
+    },
+    "PLoS ONE": {
+      "n": 1,
+      "latest": "tanksley_2023_history"
+    },
+    "PNAS Nexus": {
+      "n": 1,
+      "latest": "liu_2026_association"
+    },
+    "Psychological Science": {
+      "n": 1,
+      "latest": "raffington_2022_socially"
+    },
+    "Social Science Research": {
+      "n": 1,
+      "latest": "liu_2022_incarceration"
+    },
+    "The International Journal of Environmental Research and Public Health": {
+      "n": 1,
+      "latest": "langevin_2022_life"
+    },
+    "The Lancet Regional Health - Americas": {
+      "n": 2,
+      "latest": "tanksley_2026_clarifying"
+    }
   }
 }
