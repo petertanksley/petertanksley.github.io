@@ -256,6 +256,13 @@ When adopted: 2019 and 2023 already complete at ten, 2022 and 2024 each one pape
 No paper is attached, so there is no `by_tag`: the wording must sit over a year that includes mortality papers and
 stays on the counting (no roll-call or all-accounted-for phrasing).
 
+**Punch card** (Peter, 2026-12-23; item 7 of the pick-list, the last). Not a card: the ledger entry that brings one
+box type to a multiple of five (the fifth Podium Box, the tenth Flask Box) gains a `bonus` line, printed under the
+Reward line on the achievements page and the homepage card. One rule, `punch-card` (`trigger: punch`, `every: 5`,
+variants in `bonus:`, fills `{box} {n} {nth}`). Boxes are counted across the ledger in order, a batch card
+contributing one per paper. Only entries being added are stamped, so nothing already earned changes; when adopted the
+most-collected type stood at three. The tree panel does not show the line.
+
 **Batch cards** (Peter, 2026-12-23; from the full wiki list, where seven of one achievement arrive as a single card
 marked x7). When one per-paper rule fires for three or more papers in the same refresh (`BATCH_MIN` in
 `check_achievements.R`), the checker writes ONE ledger entry instead of N: key `<rule>-<date>`, `count`, and `papers`

@@ -81,3 +81,18 @@ All wording (batch, journal, burst) is Bob's draft. Peter has not reviewed it.
 - Seen, not fixed: after a batch card is in the ledger, a later `--replay` writes it at the end of its date group
   instead of where it was. Same content; the page sorts by date and tier, so nothing visible changes.
 - Wording is Bob's draft, unreviewed.
+
+## Punch card (pick-list item 7, the last)
+
+- `punch-card` (`trigger: punch`, `every: 5`): the entry that completes every fifth box of one type gains a `bonus`
+  line under its Reward. Not a card, so no added volume. `achievements-listing.ejs`, `achievement-home.ejs`, and
+  `theme.scss` print it.
+- Verified: four extra test talks on a copy of the real ledger put the bonus on the third (the fifth Podium Box) and
+  nowhere else; a second `--log` and a `--replay` left it as written; with `every` temporarily at 2, a batch card whose
+  papers took a type past a multiple was stamped once. `every` restored to 5. Achievements page rendered against the
+  test ledger: the line prints and the grid holds. Real ledger restored, unchanged; real `--replay` identical.
+- Not seen rendered: the bonus line on the homepage card (the newest test entry was not the stamped one). Same
+  template pattern as the page.
+- A punch-card line can land under a mortality paper's card. It jokes about coupons and boxes, never the paper, which
+  the voice rule allows; flagged for Peter in case he would rather it skip those cards.
+- Wording is Bob's draft, unreviewed. That is the whole pick-list built.

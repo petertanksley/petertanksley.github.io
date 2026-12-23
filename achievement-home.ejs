@@ -6,7 +6,7 @@
 <span class="ach-card-head">New achievement!</span>
 <span class="ach-card-title"><%- pick.title %><% if (pick.count) { %> (x<%- pick.count %>)<% } %></span><% if (pick.paper) { %><span class="ach-card-paper"><%- pick.paper %></span><% } %>
 <span class="ach-card-body"><%- pick.body %></span>
-<span class="ach-card-reward"><%- pick.reward %></span>
+<span class="ach-card-reward"><%- pick.reward %></span><% if (pick.bonus) { %><span class="ach-card-bonus"><%- pick.bonus %></span><% } %>
 <span class="ach-card-more">All achievements &rarr;</span>
 </span>
 </a>

@@ -33,7 +33,7 @@ sync: github
   `logs/skilltree/2026-12-22_dcc-list-trigger-patterns.md`. Item 1 built 2026-12-23 (batch (xN) cards,
   `logs/skilltree/2026-12-23_batch-cards.md`); then journal rules and burst
   (`logs/skilltree/2026-12-23_journals-and-burst.md`). Cited-while-in-press built too. Peter likes all eight; the ledger-count card and named-item
-  rewards are built as well; overtake and full set too; only the punch card remains. Batch,
+  rewards are built as well; overtake, full set, and the punch card too: all eight pick-list items are built. Batch,
   journal, and burst wording is Bob's draft, not yet reviewed by Peter.
 - Scholar refresh is automatic: laptop launchd job, Mondays 08:30, refreshes + notifies, never commits (CLAUDE.md
   "Weekly check"). When it notifies: review, then commit + push the snapshot, `scholar.json`, ledger, `tree.json`.

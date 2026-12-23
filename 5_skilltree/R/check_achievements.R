@@ -19,7 +19,7 @@
 # template for hand-logged events in data/achievements_manual.yml, rendered and merged by --log and --replay),
 # venue_repeat (the 2nd / 3rd / 5th paper in one journal; reads the snapshot's `venues` map, stable keys), burst (a paper
 # gains `at` or more citations in a week, measured from its earlier peak), overtake (a paper becomes the most cited
-# outright; once per paper), full_set (every paper from one closed publication year has reached a rung), ledger (the ledger's own count reaches a
+# outright; once per paper), full_set (every paper from one closed publication year has reached a rung), punch (no card: a `bonus` line on the entry that completes every Nth box of a type), ledger (the ledger's own count reaches a
 # number in `at`; see meta_cards()).
 #
 # The ledger is committed: every fired achievement is written out in full (rendered text, metric, old and new
@@ -62,6 +62,8 @@ rules <- flatten(map(rules, expand))
 manual_rules <- keep(rules, ~ identical(.x$trigger, "manual")); manual_rules <- set_names(manual_rules, map_chr(manual_rules, "id"))
 rules <- discard(rules, ~ identical(.x$trigger, "manual"))
 meta_rules <- keep(rules, ~ identical(.x$trigger, "ledger")); rules <- discard(rules, ~ identical(.x$trigger, "ledger"))
+punch_rule <- keep(rules, ~ identical(.x$trigger, "punch")); rules <- discard(rules, ~ identical(.x$trigger, "punch"))
+punch_rule <- if (length(punch_rule)) punch_rule[[1]] else NULL
 files <- sort(list.files(snap_dir, pattern = "^\\d{4}-\\d{2}-\\d{2}\\.json$", full.names = TRUE))
 if (length(files) < 2) cat("no previous snapshot in", snap_dir, "; nothing to compare, manual events only\n")
 date_of <- function(f) str_remove(basename(f), "\\.json$")
@@ -368,6 +370,25 @@ meta_cards <- function(entries, have) {
   out
 }
 
+# ---- punch card (Peter, 2026-12-23) ------------------------------------------------------------------
+# Not a card of its own: the entry that brings one box type to a multiple of `every` (the 5th Podium Box, the 10th ...)
+# gains a `bonus` line, which the page and the homepage card print under the Reward line. Boxes are counted across the
+# ledger in order, a batch card contributing one per paper. Only entries being added are stamped (`fresh`); an entry
+# already in the ledger is never touched, and `from:` applies to the entry's date. Fills {box} {n} {nth}.
+boxes_of <- function(e) if (!is.null(e$papers)) unlist(map(e$papers, ~ .x$box)) else e$box
+stamp_punch <- function(prior, add, fresh = rep(TRUE, length(add))) {
+  r <- punch_rule; if (is.null(r) || !length(add)) return(add)
+  cnt <- table(unlist(map(prior, boxes_of)) %||% character())
+  for (i in seq_along(add)) for (b in boxes_of(add[[i]])) {
+    k <- (if (b %in% names(cnt)) cnt[[b]] else 0) + 1; cnt[b] <- k
+    if (!fresh[i] || k %% r$every != 0 || !is.null(add[[i]]$bonus) || (!is.null(r$from) && add[[i]]$date < format(r$from))) next
+    txt <- str_replace_all(str_squish(pick(r$bonus, paste(add[[i]]$key, b), "bonus")),
+                           fixed(c("{box}" = b, "{n}" = format(k), "{nth}" = if (k <= length(ORD)) ORD[k] else paste0(k, "th"))))
+    add[[i]]$bonus <- if (str_starts(txt, "Punch card:")) txt else paste("Punch card:", txt)
+  }
+  add
+}
+
 # ---- manual events ---------------------------------------------------------------------------------
 # data/achievements_manual.yml is hand-appended, one entry per event: {kind, date, what, where?, note?, approx?, slug?}.
 # `kind` names a `trigger: manual` rule in achievements.yml, whose title / body / reward render the entry ({what}
@@ -423,6 +444,7 @@ if (do_replay) {
     # entries earned on this date that today's rules would not fire (e.g. a rung was raised): earned is earned
     orphans <- keep(by_key, ~ identical(.x$date, d) && !identical(.x$source, "manual") && !(.x$key %||% "") %in% used)
     used <- c(used, names(orphans))
+    f <- stamp_punch(ledger, f, fresh = !is_old)
     kept <- kept + sum(is_old) + length(orphans); added <- added + sum(!is_old)
     cat(sprintf("%s -> %s: %d fired (%d kept as written, %d new)%s\n", date_of(files[k - 1]), d, length(f), sum(is_old), sum(!is_old),
                 if (length(orphans)) sprintf(", %d earned under earlier rules kept", length(orphans)) else ""))
@@ -430,7 +452,7 @@ if (do_replay) {
   }
   # manual events: kept as written when already in, rendered when new; one the file no longer lists stays (earned is earned)
   m_old <- map_lgl(manual, ~ !is.null(by_key[[.x$key]]))
-  ledger <- c(ledger, map2(manual, m_old, ~ if (.y) by_key[[.x$key]] else .x))
+  ledger <- c(ledger, stamp_punch(ledger, map2(manual, m_old, ~ if (.y) by_key[[.x$key]] else .x), fresh = !m_old))
   used <- c(used, map_chr(manual, "key")); kept <- kept + sum(m_old); added <- added + sum(!m_old)
   m_gone <- keep(by_key, ~ identical(.x$source, "manual") && !(.x$key %||% "") %in% used)
   ledger <- c(ledger, unname(m_gone)); used <- c(used, names(m_gone)); kept <- kept + length(m_gone)
@@ -462,7 +484,8 @@ pending <- keep(manual, ~ !.x$key %in% keys)
 for (a in pending) cat(sprintf("\n[manual %s] %s\nNew achievement! %s\n%s\n%s\n", a$date, a$what, a$title, a$body, a$reward))
 cat(sprintf("%d manual event%s not yet in the ledger\n", length(pending), if (length(pending) == 1) "" else "s"))
 
-add  <- c(keep(fired, ~ !.x$key %in% keys), pending)
+add  <- stamp_punch(ledger, c(keep(fired, ~ !.x$key %in% keys), pending))
+for (a in keep(add, ~ !is.null(.x$bonus))) cat(sprintf("\n[punch card] on %s\n%s\n", a$key, a$bonus))
 meta <- meta_cards(c(ledger, add), keys)
 for (a in meta) cat(sprintf("\n[%s] the ledger: %d -> %d\nNew achievement! %s\n%s\n%s\n", a$id, a$old, a$new, a$title, a$body, a$reward))
 if (do_log && length(c(fired, pending, meta))) {

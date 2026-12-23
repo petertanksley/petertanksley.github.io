@@ -45,6 +45,8 @@
 #            full_set  (2026-12-23) fires when every CV-numbered paper from one closed publication year (at least `min_n`
 #                      papers, default 3) has reached a rung of the reward ladder. Career-level, key <id>-<year>-<rung>;
 #                      fills {setyear} {n} {atleast}
+#            punch     (2026-12-23) not a card: the entry that brings one box TYPE to a multiple of `every` gains a
+#                      `bonus` line under its Reward line. `bonus` is a list of variants; fills {box} {n} {nth}. One rule
 #            manual    never fires from snapshots: the template for one `kind` of hand-logged event in
 #                      data/achievements_manual.yml ({what} {where} {note} {year}); --log renders new events
 #   suppresses  [rule ids]: when this rule fires, those rules' firings in the same snapshot pair are dropped; on a
@@ -704,6 +706,18 @@
       - {at: 1, tier: Bronze}
       - {at: 10, tier: Silver}
       - {at: 25, tier: Gold}
+
+# Peter, 2026-12-23: Punch card. Every fifth box of one type (the fifth Podium Box, the tenth Flask Box) adds a line
+# under that card's Reward. Not a card of its own, so it adds no volume. When adopted the most-collected type stood at
+# three (Heirloom), so nothing already earned is stamped.
+- id: punch-card
+  trigger: punch
+  every: 5
+  from: 2026-12-23
+  bonus:
+    - "that is your {nth} {box}. You've received a loyalty stamp. The sixth is still not free."
+    - "{box} number {n}. You've received a coupon. It expired last semester."
+    - "your {nth} {box}. Collect {n} more and nothing in particular happens."
 
 # Peter, 2026-12-23: achievements about achievements. Fires when the ledger itself reaches 25 / 50 / 100 / 250 (10 when
 # adopted). The rewards are named items, not boxes.

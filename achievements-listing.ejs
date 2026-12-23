@@ -7,7 +7,7 @@
 <div class="ach-head">New achievement!</div>
 <h3 class="ach-title"><%- item.title %><% if (item.count) { %> <span class="ach-x">(x<%- item.count %>)</span><% } %></h3><% if (item.paper) { %><p class="ach-paper"><%- item.paper %></p><% } %>
 <p class="ach-body"><%- item.body %></p><% if (item.papers) { %><ul class="ach-papers"><% for (const p of item.papers) { %><li<% if (p.tier) { %> data-tier="<%- p.tier %>"<% } %>><a href="skilltree.html#<%- p.article %>"><%- p.title %></a><% if (p.tier) { %> <span class="ach-papers-box"><%- p.tier %> <%- p.box %></span><% } %></li><% } %></ul><% } %>
-<p class="ach-reward"><%- item.reward %></p><% if (art) { %><a class="ach-hex" href="skilltree.html#<%- art %>">Find the hex &rarr;</a><% } %>
+<p class="ach-reward"><%- item.reward %></p><% if (item.bonus) { %><p class="ach-bonus"><%- item.bonus %></p><% } %><% if (art) { %><a class="ach-hex" href="skilltree.html#<%- art %>">Find the hex &rarr;</a><% } %>
 </article>
 <% } %>
 </div>
